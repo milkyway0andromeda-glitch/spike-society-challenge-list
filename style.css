@@ -429,3 +429,6 @@ html[data-theme="light"] .category-modal-header { border-color:#d5d9e1; }
 
 /* Packs shortcut sits above the leaderboard shortcut in the list sidebar. */
 .packs-promo { margin-bottom: 14px; }
+/* Category popup cards stay compact and text-only; the normal list remains full-featured. */
+.category-modal-grid .level-info { flex-direction:column; align-items:flex-start; }
+.category-modal-grid .level-name, .category-modal-grid .level-creator { width:100%; }

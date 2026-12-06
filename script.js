@@ -11,13 +11,11 @@ async function loadData() {
   try {
     // Resolve data beside this script so GitHub Pages works from both a
     // project subpath and a custom-domain root.
-    const scriptElement = document.querySelector('script[src$="script.js"]');
-    const scriptLocation = scriptElement ? scriptElement.src : window.location.href;
-    const projectBase = new URL(".", scriptLocation);
+    const dataBase = new URL("data/", document.baseURI);
     const [levelResponse, playerResponse, packResponse] = await Promise.all([
-      fetch(new URL("data/levels.json", projectBase)),
-      fetch(new URL("data/players.json", projectBase)),
-      fetch(new URL("data/packs.json", projectBase)).catch(() => null)
+      fetch(new URL("levels.json", dataBase)),
+      fetch(new URL("players.json", dataBase)),
+      fetch(new URL("packs.json", dataBase)).catch(() => null)
     ]);
 
     if (!levelResponse.ok) throw new Error(`levels.json returned ${levelResponse.status}`);
@@ -43,6 +41,7 @@ function categoryFor(level) {
   return Number(level.rank) <= SSCLPoints.MAIN_LIST_END ? "main" : "extended";
 }
 
+// Compact cards are used ONLY inside the three category popups.
 function createLevelCard(level) {
   const legacy = SSCLPoints.isLegacy(level);
   const card = document.createElement(legacy ? "div" : "a");
@@ -50,7 +49,29 @@ function createLevelCard(level) {
   if (!legacy) card.href = `level.html?id=${encodeURIComponent(level.id)}`;
   card.innerHTML = `
     <div class="level-rank">#${Number(level.rank)}</div>
-    <div class="level-info"><div class="level-name">${escapeHTML(level.name)}</div><div class="level-creator">Published by ${escapeHTML(level.creator)}</div></div>
+    <div class="level-info">
+      <div class="level-name">${escapeHTML(level.name)}</div>
+      <div class="level-creator">Published by ${escapeHTML(level.creator)}</div>
+    </div>
+  `;
+  return card;
+}
+
+// The regular page keeps the original full-size cards, thumbnails and points.
+function createMainLevelCard(level) {
+  const legacy = SSCLPoints.isLegacy(level);
+  const card = document.createElement(legacy ? "div" : "a");
+  card.className = `level-card${legacy ? " legacy-level-card" : ` rank-${level.rank}`}`;
+  if (!legacy) card.href = `level.html?id=${encodeURIComponent(level.id)}`;
+  card.innerHTML = `
+    <div class="level-rank">#${Number(level.rank)}</div>
+    <div class="level-image-wrap"><img class="level-image" src="${escapeAttribute(level.image || '')}" alt="${escapeAttribute(level.name)} thumbnail" loading="lazy"></div>
+    <div class="level-info">
+      <div class="level-name">${escapeHTML(level.name)}</div>
+      <div class="level-creator">Created by ${escapeHTML(level.creator)}</div>
+      ${level.verifier ? `<div class="level-verifier">Verified by ${escapeHTML(level.verifier)}</div>` : ""}
+    </div>
+    ${legacy ? "" : `<div class="level-side"><div class="level-points">${SSCLPoints.formatPointsHTML(level.points)}<span class="points-label">POINTS</span></div></div>`}
   `;
   return card;
 }
@@ -70,7 +91,7 @@ function renderLevels() {
     heading.className = `list-section-divider ${section.id}-list-divider`;
     heading.innerHTML = `<span>${section.title}</span><small>${section.note}</small>`;
     levelList.appendChild(heading);
-    sectionLevels.forEach(level => levelList.appendChild(createLevelCard(level)));
+    sectionLevels.forEach(level => levelList.appendChild(createMainLevelCard(level)));
   });
 }
 
