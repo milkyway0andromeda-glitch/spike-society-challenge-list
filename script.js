@@ -80,9 +80,9 @@ function renderLevels() {
   levelList.innerHTML = "";
   const sortedLevels = [...levels].sort((a, b) => Number(a.rank) - Number(b.rank));
   const sections = [
-    {id:"main", title:"MAIN LIST", note:`TOP ${SSCLPoints.MAIN_LIST_END}`},
-    {id:"extended", title:"EXTENDED LIST", note:"EXTENDED"},
-    {id:"legacy", title:"LEGACY LIST", note:"UNRANKED / LEGACY"}
+    {id:"main", title:"MAIN LIST", note:`TOP 25`},
+    {id:"extended", title:"EXTENDED LIST", note:"TOP 75"},
+    {id:"legacy", title:"LEGACY LIST", note:""}
   ];
   sections.forEach(section => {
     const sectionLevels = sortedLevels.filter(level => categoryFor(level) === section.id);

@@ -456,3 +456,18 @@ html[data-theme="light"] .pack-detail-header h1,
 html[data-theme="light"] .pack-detail-header p { color:#202633; }
 html[data-theme="light"] .pack-card-info small { color:#4b5565; }
 html[data-theme="light"] .category-modal-grid .level-rank { color:#202633; }
+
+
+/* Final navigation and publisher text corrections. */
+.level-creator { font-weight:400 !important; }
+.tabs .nav-button {
+  box-sizing:border-box;
+  font-family:inherit;
+  font-size:14px;
+  font-weight:600;
+  line-height:1;
+  letter-spacing:0;
+}
+@media(max-width:760px) {
+  .tabs .nav-button { font-size:12px; }
+}
