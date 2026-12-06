@@ -851,9 +851,11 @@ async function saveChanges() {
 function recordPositionHistoryForSave() {
   SSCLPoints.applyPoints(levels);
   const now = new Date().toISOString();
+  const previousFor = level => originalLevels.find(old => old.id === level.id ||
+    (old.gdId && old.gdId === level.gdId));
+
   for (const level of levels) {
-    const previous = originalLevels.find(old => old.id === level.id ||
-      (old.gdId && old.gdId === level.gdId));
+    const previous = previousFor(level);
     const history = Array.isArray(previous?.positionHistory)
       ? structuredClone(previous.positionHistory) : [];
     if (SSCLPoints.isLegacy(level)) {
@@ -863,11 +865,24 @@ function recordPositionHistoryForSave() {
       continue;
     }
     if (!previous) {
-      level.positionHistory = [{rank:level.rank,date:now,type:"added"}];
+      const overtaken = levels.filter(other => other.id !== level.id &&
+        !SSCLPoints.isLegacy(other) && Number(other.rank) > Number(level.rank) &&
+        !previousFor(other));
+      level.positionHistory = [{rank:level.rank,date:now,type:"added",
+        ...(overtaken.length ? {causeLevelNames:overtaken.map(other => other.name)} : {})}];
     } else {
       if (Number(previous.rank) !== Number(level.rank)) {
         if (!history.length) history.push({rank:previous.rank,date:null,type:"initial"});
-        history.push({rank:level.rank,date:now,type:"moved"});
+        const movedAbove = Number(level.rank) > Number(previous.rank)
+          ? levels.filter(other => {
+              if (other.id === level.id || SSCLPoints.isLegacy(other)) return false;
+              const oldOther = previousFor(other);
+              return Number(other.rank) < Number(level.rank) &&
+                (!oldOther || Number(oldOther.rank) > Number(previous.rank));
+            })
+          : [];
+        history.push({rank:level.rank,date:now,type:"moved",
+          ...(movedAbove.length ? {causeLevelNames:movedAbove.map(other => other.name)} : {})});
       }
       level.positionHistory = history;
     }

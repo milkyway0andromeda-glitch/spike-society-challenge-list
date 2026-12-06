@@ -17,7 +17,7 @@ async function loadLevel() {
     const level = levels.find(item => String(item.id) === String(levelId));
     if (!level) throw new Error(`Challenge "${levelId}" was not found.`);
 
-    renderLevel(level, packs);
+    renderLevel(level, packs, levels);
   } catch (error) {
     console.error(error);
   levelPage.innerHTML = `
@@ -29,7 +29,7 @@ async function loadLevel() {
   }
 }
 
-function renderLevel(level, packs = []) {
+function renderLevel(level, packs = [], allLevels = []) {
   document.title = `${level.name} - Spike Society Challenge List`;
 
   const youtubeEmbed = getYouTubeEmbedURL(level.video);
@@ -83,13 +83,35 @@ function renderLevel(level, packs = []) {
             : diff < 0
               ? `<span class="history-arrow" aria-label="Down">↓</span><span>${Math.abs(diff)}</span>`
               : `<span class="history-no-change">—</span>`;
-          const cause = typeof entry.cause === "string" && entry.cause.trim()
+          // New history entries store the level(s) that crossed above this one.
+          // For older records, reconstruct the cause from other levels' events on the same date.
+          let cause = typeof entry.cause === "string" && entry.cause.trim()
             ? entry.cause.trim()
-            : previous === null
-              ? (entry.type === "added" ? "Added to the list" : "First recorded position")
-              : diff > 0 ? `Moved up to #${current}`
-              : diff < 0 ? `Moved down to #${current}`
-              : "Position unchanged";
+            : "";
+          const recordedNames = Array.isArray(entry.causeLevelNames) ? entry.causeLevelNames :
+            (entry.causeLevelName ? [entry.causeLevelName] : []);
+          if (!cause && recordedNames.length) cause = recordedNames.join(", ");
+          if (!cause && diff < 0 && entry.date) {
+            const sameDate = value => value && entry.date &&
+              new Date(value).toISOString() === new Date(entry.date).toISOString();
+            const names = allLevels.filter(other => other.id !== level.id)
+              .filter(other => {
+                const events = Array.isArray(other.positionHistory) ? other.positionHistory : [];
+                return events.some((event, eventIndex) => {
+                  if (!sameDate(event.date) || Number(event.rank) >= current) return false;
+                  const olderEvent = events[eventIndex - 1];
+                  return event.type === "added" || (event.type === "moved" && olderEvent &&
+                    Number(olderEvent.rank) > Number(event.rank));
+                });
+              })
+              .map(other => other.name);
+            if (names.length) cause = names.join(", ");
+          }
+          if (!cause) cause = previous === null
+            ? (entry.type === "added" ? "Added to the list" : "First recorded position")
+            : diff > 0 ? `Moved up to #${current}`
+            : diff < 0 ? `Moved down to #${current}`
+            : "Position unchanged";
           const date = entry.date && !Number.isNaN(Date.parse(entry.date))
             ? new Date(entry.date).toLocaleDateString("en-US", { year: "numeric", month: "numeric", day: "numeric" })
             : "Date unavailable";

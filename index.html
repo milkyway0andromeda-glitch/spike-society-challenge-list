@@ -18,11 +18,23 @@
 </header>
 <main>
   <section id="list-page" class="page active-page">
-    <div class="page-header">
-      <h1>Challenge List</h1>
-      <p>The server's ranked challenge list.</p>
+    <div class="list-page-layout">
+      <div id="level-list"></div>
+      <aside class="list-sidebar" aria-label="Challenge list information">
+        <section class="sidebar-panel list-editors-panel">
+          <h2>List Moderators</h2>
+          <p class="sidebar-description">Contact any of these people if you have problems with the list or want to see a specific change.</p>
+          <div class="editor-names">
+            <div>limetime03, mrmaowmaow</div>
+          </div>
+        </section>
+        <section class="sidebar-panel leaderboard-promo">
+          <h2>Leaderboard</h2>
+          <p class="sidebar-description">See the players who have completed the most challenges and compare your points with everyone else.</p>
+          <a class="sidebar-action" href="index.html#leaderboard">Open the leaderboard!</a>
+        </section>
+      </aside>
     </div>
-    <div id="level-list"></div>
   </section>
   <section id="leaderboard-page" class="page">
     <div class="page-header">
