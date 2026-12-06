@@ -1,29 +1,10 @@
 [
   {
-    "id": "rupture",
-    "gdId": 153534489,
-    "rank": 1,
-    "name": "Rupture",
-    "points": 50,
-    "creator": "AegisXD0",
-    "verifier": "AegisXD0",
-    "video": "https://youtu.be/aWuSI8-CiK0",
-    "image": "images/rupture.jpg",
-    "victors": [],
-    "positionHistory": [
-      {
-        "rank": 1,
-        "date": "2026-12-05T19:40:49.506Z",
-        "type": "added"
-      }
-    ]
-  },
-  {
     "id": "path-of-corruption",
     "gdId": 146801652,
-    "rank": 2,
+    "rank": 1,
     "name": "Path Of Corruption",
-    "points": 47.77,
+    "points": 50,
     "creator": "Floppa",
     "verifier": "ChillZen",
     "video": "https://youtu.be/9FOC9cv5y5g",
@@ -38,6 +19,35 @@
       {
         "rank": 2,
         "date": "2026-12-05T19:40:49.506Z",
+        "type": "moved"
+      },
+      {
+        "rank": 1,
+        "date": "2026-12-06T02:31:40.222Z",
+        "type": "moved"
+      }
+    ]
+  },
+  {
+    "id": "rupture",
+    "gdId": 153534489,
+    "rank": 2,
+    "name": "Rupture",
+    "points": 47.77,
+    "creator": "AegisXD0",
+    "verifier": "AegisXD0",
+    "video": "https://youtu.be/aWuSI8-CiK0",
+    "image": "images/rupture.jpg",
+    "victors": [],
+    "positionHistory": [
+      {
+        "rank": 1,
+        "date": "2026-12-05T19:40:49.506Z",
+        "type": "added"
+      },
+      {
+        "rank": 2,
+        "date": "2026-12-06T02:31:40.222Z",
         "type": "moved"
       }
     ]
