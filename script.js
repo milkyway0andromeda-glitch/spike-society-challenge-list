@@ -68,7 +68,7 @@ function createMainLevelCard(level) {
     <div class="level-image-wrap"><img class="level-image" src="${escapeAttribute(level.image || '')}" alt="${escapeAttribute(level.name)} thumbnail" loading="lazy"></div>
     <div class="level-info">
       <div class="level-name">${escapeHTML(level.name)}</div>
-      <div class="level-creator">Created by ${escapeHTML(level.creator)}</div>
+      <div class="level-creator">Published by ${escapeHTML(level.creator)}</div>
       ${level.verifier ? `<div class="level-verifier">Verified by ${escapeHTML(level.verifier)}</div>` : ""}
     </div>
     ${legacy ? "" : `<div class="level-side"><div class="level-points">${SSCLPoints.formatPointsHTML(level.points)}<span class="points-label">POINTS</span></div></div>`}
@@ -189,10 +189,11 @@ function closeCategory() {
 }
 
 function showPage(pageName) {
-  document.querySelectorAll(".tabs .nav-button[data-page]").forEach(btn => btn.classList.toggle("active", btn.dataset.page === pageName));
-  document.querySelectorAll(".page").forEach(page => page.classList.toggle("active-page", page.id === `${pageName}-page`));
-  document.querySelector(".list-category-tabs")?.classList.toggle("is-hidden", pageName !== "list");
-  if (pageName !== "list") closeCategory();
+  const validPage = ["list", "leaderboard", "packs"].includes(pageName) ? pageName : "list";
+  document.querySelectorAll(".tabs .nav-button[data-page]").forEach(btn => btn.classList.toggle("active", btn.dataset.page === validPage));
+  document.querySelectorAll(".page").forEach(page => page.classList.toggle("active-page", page.id === `${validPage}-page`));
+  document.querySelector(".list-category-tabs")?.classList.toggle("is-hidden", validPage !== "list");
+  if (validPage !== "list") closeCategory();
 }
 document.querySelectorAll(".tabs .nav-button[data-page]").forEach(button => button.addEventListener("click", () => showPage(button.dataset.page)));
 document.querySelectorAll(".category-tab").forEach(button => button.addEventListener("click", () => {
@@ -237,9 +238,14 @@ function escapeHTML(value) {
 }
 function escapeAttribute(value) { return escapeHTML(value); }
 
-if (location.hash === "#leaderboard") showPage("leaderboard");
-if (location.hash === "#packs") {
-  document.getElementById("list-page").classList.remove("active-page");
-  document.getElementById("packs-page").classList.add("active-page");
+function syncPageFromHash() {
+  const page = location.hash === "#leaderboard" ? "leaderboard"
+    : location.hash === "#packs" ? "packs" : "list";
+  showPage(page);
 }
+
+// Sidebar links use URL hashes so navigation also works with browser back/forward,
+// and when the user switches sections without reloading the page.
+window.addEventListener("hashchange", syncPageFromHash);
+syncPageFromHash();
 loadData();
