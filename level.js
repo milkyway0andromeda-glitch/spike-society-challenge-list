@@ -138,7 +138,7 @@ function renderLevel(level, packs = [], allLevels = []) {
       </div>
       <div class="detail-title-area">
         <h1>${escapeHTML(level.name)}</h1>
-        <div class="detail-creator">Created by <strong>${escapeHTML(level.creator)}</strong></div>
+        <div class="detail-creator">Published by <strong>${escapeHTML(level.creator)}</strong></div>
       </div>
       <div class="detail-points">
         ${SSCLPoints.formatPointsHTML(level.points)}
