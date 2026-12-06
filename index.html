@@ -8,40 +8,49 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="index.html">SPIKE SOCIETY</a>
-  <nav class="tabs">
+  <a class="brand" href="index.html" aria-label="Spike Society home">SPIKE SOCIETY</a>
+  <nav class="tabs" aria-label="Main navigation">
     <button class="nav-button active" data-page="list">CHALLENGE LIST</button>
     <button class="nav-button" data-page="leaderboard">LEADERBOARD</button>
-    <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light mode" title="Switch to light mode">☼</button>
-    <span id="auth-nav-slot" class="auth-nav-slot"></span>
   </nav>
+  <div class="topbar-actions">
+    <span id="auth-nav-slot" class="auth-nav-slot"></span>
+    <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to light mode" title="Switch to light mode"><span class="theme-icon" aria-hidden="true">☼</span></button>
+  </div>
 </header>
 <main>
   <section id="list-page" class="page active-page">
-    <div class="list-layout">
-      <div class="list-main">
-        <div class="category-tabs" aria-label="Challenge list categories">
-          <button class="category-button" data-category="main">Main List</button>
-          <button class="category-button" data-category="extended">Extended List</button>
-          <button class="category-button" data-category="legacy">Legacy List</button>
-        </div>
-        <div id="level-list"></div>
-      </div>
-      <aside class="list-sidebar">
-        <section class="sidebar-panel"><h2>LIST MODS</h2><div id="list-mods-content">List moderation and placement decisions.</div></section>
-        <a class="leaderboard-cta" href="#leaderboard" id="sidebar-leaderboard-link"><span>LEADERBOARD</span><strong>View player rankings →</strong></a>
+    <nav class="list-category-tabs" aria-label="Challenge list category">
+      <button class="category-tab" data-category="main" aria-haspopup="dialog">Main List</button>
+      <button class="category-tab" data-category="extended" aria-haspopup="dialog">Extended List</button>
+      <button class="category-tab" data-category="legacy" aria-haspopup="dialog">Legacy List</button>
+    </nav>
+    <div class="list-page-layout">
+      <div id="level-list"></div>
+      <aside class="list-sidebar" aria-label="Challenge list information">
+        <section class="sidebar-panel list-editors-panel">
+          <h2>List Mods</h2>
+          <p class="sidebar-description">Contact any of these people if you have problems with the list or want to see a specific change.</p>
+          <div class="editor-names">
+            <div><strong>3465</strong> Vonic Ranian Arkane <span aria-hidden="true">👾</span></div>
+            <div><strong>CaveMelv</strong> Exsii Tripod Bosonic</div>
+            <div><span aria-hidden="true">🌹</span> Cobralitz TGM05 Foody</div>
+            <div>DevilMine Lia LordVadercraft</div>
+            <div>s3BatrOnic KirbyXanser152 UNEK</div>
+            <div>ZOF Chaz Chloe Skyzl Sphericle</div>
+            <div>Destr1664 Jazz CLN Foxdee Alyn</div>
+            <div>Lez Trial Arvelash</div>
+          </div>
+        </section>
+        <section class="sidebar-panel leaderboard-promo">
+          <h2>Leaderboard</h2>
+          <p class="sidebar-description">See the players who have completed the most challenges and compare your points with everyone else.</p>
+          <a class="sidebar-action" href="index.html#leaderboard">Open the leaderboard!</a>
+        </section>
       </aside>
-    </div>
-    <div class="category-overlay" id="category-overlay" aria-hidden="true">
-      <div class="category-modal" role="dialog" aria-modal="true" aria-labelledby="category-modal-title">
-        <div class="category-modal-header"><h2 id="category-modal-title">MAIN LIST</h2><button type="button" id="close-category-modal" aria-label="Close">×</button></div>
-        <input id="category-search" type="search" placeholder="Search levels..." autocomplete="off">
-        <div id="category-grid" class="category-grid"></div>
-      </div>
     </div>
   </section>
   <section id="leaderboard-page" class="page">
-
     <div id="player-list" class="leaderboard"></div>
   </section>
   <section id="packs-page" class="page">
@@ -49,6 +58,14 @@
     <div id="pack-list" class="pack-list"></div>
   </section>
 </main>
+<div class="category-modal" id="category-modal" aria-hidden="true">
+  <div class="category-modal-backdrop" data-close-category></div>
+  <section class="category-modal-panel" role="dialog" aria-modal="true" aria-labelledby="category-modal-title">
+    <header class="category-modal-header"><h2 id="category-modal-title">Main List</h2><button type="button" class="category-modal-close" aria-label="Close category" data-close-category>×</button></header>
+    <div class="category-modal-filter"><span aria-hidden="true">⌕</span><input id="category-filter" type="search" placeholder="Filter levels..." autocomplete="off"><button id="clear-category-filter" type="button" aria-label="Clear filter">×</button></div>
+    <div id="category-modal-list" class="category-modal-grid"></div>
+  </section>
+</div>
 <script src="auth.js"></script>
 <script src="points.js"></script>
 <script src="script.js"></script>

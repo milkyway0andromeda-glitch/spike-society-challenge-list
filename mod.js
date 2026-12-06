@@ -853,24 +853,7 @@ function recordPositionHistoryForSave() {
   const now = new Date().toISOString();
   const previousFor = level => originalLevels.find(old => old.id === level.id ||
     (old.gdId && old.gdId === level.gdId));
-  const causeFor = (level, previous) => {
-    const oldRank = Number(previous.rank);
-    const newRank = Number(level.rank);
-    const movingDown = newRank > oldRank;
-    const candidates = levels.filter(other => other.id !== level.id && !SSCLPoints.isLegacy(other)).map(other => {
-      const old = previousFor(other);
-      return {other, oldRank:old ? Number(old.rank) : null, newRank:Number(other.rank), isNew:!old};
-    }).filter(item => {
-      if (movingDown) return item.newRank < oldRank && (item.isNew || item.oldRank >= oldRank);
-      return item.newRank > oldRank && item.oldRank !== null && item.oldRank <= oldRank;
-    }).sort((a,b) => movingDown ? b.newRank-a.newRank : a.newRank-b.newRank);
-    const candidate = candidates[0];
-    if (!candidate) return "";
-    const verb = movingDown
-      ? (candidate.isNew ? "was placed above" : "was moved above")
-      : "was moved below";
-    return `${candidate.other.name} ${verb}`;
-  };
+
   for (const level of levels) {
     const previous = previousFor(level);
     const history = Array.isArray(previous?.positionHistory)
@@ -883,14 +866,35 @@ function recordPositionHistoryForSave() {
     }
     if (!previous) {
       level.positionHistory = [{rank:level.rank,date:now,type:"added"}];
-    } else {
-      if (Number(previous.rank) !== Number(level.rank)) {
-        if (!history.length) history.push({rank:previous.rank,date:null,type:"initial"});
-        const cause = causeFor(level, previous);
-        history.push({rank:level.rank,date:now,type:"moved",...(cause ? {cause} : {})});
-      }
-      level.positionHistory = history;
+      continue;
     }
+    if (Number(previous.rank) !== Number(level.rank)) {
+      if (!history.length) history.push({rank:previous.rank,date:null,type:"initial"});
+      const previousRank = Number(previous.rank);
+      const currentRank = Number(level.rank);
+      const causeEvents = [];
+      for (const other of levels) {
+        if (other.id === level.id || SSCLPoints.isLegacy(other)) continue;
+        const oldOther = previousFor(other);
+        const newRank = Number(other.rank);
+        if (currentRank > previousRank) {
+          // This level fell: identify newly placed or moved levels that crossed above it.
+          if (!oldOther && newRank < currentRank) {
+            causeEvents.push({name:other.name,type:"added",direction:"above"});
+          } else if (oldOther && Number(oldOther.rank) > previousRank && newRank < currentRank && newRank < Number(oldOther.rank)) {
+            causeEvents.push({name:other.name,type:"moved",direction:"above"});
+          }
+        } else {
+          // This level rose: identify levels that were moved down below it.
+          if (oldOther && Number(oldOther.rank) < previousRank && newRank > currentRank && newRank > Number(oldOther.rank)) {
+            causeEvents.push({name:other.name,type:"moved",direction:"below"});
+          }
+        }
+      }
+      const cause = causeEvents.map(item => `${item.name} was ${item.type === "added" ? "placed" : "moved"} ${item.direction}`).join(", ");
+      history.push({rank:level.rank,date:now,type:"moved",...(cause ? {cause,causeEvents} : {})});
+    }
+    level.positionHistory = history;
   }
 }
 

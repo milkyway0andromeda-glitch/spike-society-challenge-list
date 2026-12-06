@@ -4,6 +4,8 @@ const playerList = document.getElementById("player-list");
 let levels = [];
 let players = [];
 let packs = [];
+let activeCategory = null;
+let categoryFilter = "";
 
 async function loadData() {
   try {
@@ -31,151 +33,121 @@ async function loadData() {
   }
 }
 
+function categoryFor(level) {
+  if (SSCLPoints.isLegacy(level)) return "legacy";
+  return Number(level.rank) <= SSCLPoints.MAIN_LIST_END ? "main" : "extended";
+}
+
+function createLevelCard(level) {
+  const legacy = SSCLPoints.isLegacy(level);
+  const card = document.createElement(legacy ? "div" : "a");
+  card.className = `level-card${legacy ? " legacy-level-card" : ` rank-${level.rank}`}`;
+  if (!legacy) card.href = `level.html?id=${encodeURIComponent(level.id)}`;
+  card.innerHTML = `
+    <div class="level-rank">#${Number(level.rank)}</div>
+    <div class="level-image-wrap"><img class="level-image" src="${escapeAttribute(level.image)}" alt="${escapeAttribute(level.name)} thumbnail" loading="lazy"></div>
+    <div class="level-info"><div class="level-name">${escapeHTML(level.name)}</div><div class="level-creator">Created by ${escapeHTML(level.creator)}</div></div>
+    ${legacy ? "" : `<div class="level-side"><div class="level-points">${SSCLPoints.formatPointsHTML(level.points)}<span class="points-label">POINTS</span></div></div>`}
+  `;
+  return card;
+}
+
 function renderLevels() {
   levelList.innerHTML = "";
   const sortedLevels = [...levels].sort((a, b) => Number(a.rank) - Number(b.rank));
-  const groups = [
-    {key:"main", title:"MAIN LIST", range:"#1–25", items:sortedLevels.filter(l => !SSCLPoints.isLegacy(l) && Number(l.rank) <= 25)},
-    {key:"extended", title:"EXTENDED LIST", range:"#26–75", items:sortedLevels.filter(l => !SSCLPoints.isLegacy(l) && Number(l.rank) > 25)},
-    {key:"legacy", title:"LEGACY LIST", range:"#76+", items:sortedLevels.filter(l => SSCLPoints.isLegacy(l))}
+  const sections = [
+    {id:"main", title:"MAIN LIST", note:`TOP ${SSCLPoints.MAIN_LIST_END}`},
+    {id:"extended", title:"EXTENDED LIST", note:"EXTENDED"},
+    {id:"legacy", title:"LEGACY LIST", note:"UNRANKED / LEGACY"}
   ];
-  groups.forEach(group => {
-    if (!group.items.length) return;
+  sections.forEach(section => {
+    const sectionLevels = sortedLevels.filter(level => categoryFor(level) === section.id);
+    if (!sectionLevels.length && section.id === "legacy") return;
     const heading = document.createElement("div");
-    heading.className = `list-section-divider ${group.key}-list-divider`;
-    heading.innerHTML = `<span>${group.title}</span><small>${group.range}</small>`;
+    heading.className = `list-section-divider ${section.id}-list-divider`;
+    heading.innerHTML = `<span>${section.title}</span><small>${section.note}</small>`;
     levelList.appendChild(heading);
-    group.items.forEach(level => {
-      const legacy = group.key === "legacy";
-      const card = document.createElement(legacy ? "div" : "a");
-      card.className = `level-card ${legacy ? "legacy-level-card" : `rank-${level.rank}`}`;
-      if (!legacy) card.href = `level.html?id=${encodeURIComponent(level.id)}`;
-      card.innerHTML = `
-        <div class="level-rank">#${Number(level.rank)}</div>
-        <div class="level-image-wrap"><img class="level-image" src="${escapeAttribute(level.image)}" alt="${escapeAttribute(level.name)} thumbnail" loading="lazy"></div>
-        <div class="level-info"><div class="level-name">${escapeHTML(level.name)}</div><div class="level-creator">Created by ${escapeHTML(level.creator)}</div></div>
-        ${legacy ? "" : `<div class="level-side"><div class="level-points">${SSCLPoints.formatPointsHTML(level.points)}<span class="points-label">POINT${level.points === 1 ? "" : "S"}</span></div></div>`}`;
-      levelList.appendChild(card);
-    });
+    sectionLevels.forEach(level => levelList.appendChild(createLevelCard(level)));
   });
-  renderCategoryButtons(groups);
 }
 
-function renderCategoryButtons(groups) {
-  const overlay = document.getElementById("category-overlay");
-  const grid = document.getElementById("category-grid");
-  const title = document.getElementById("category-modal-title");
-  const search = document.getElementById("category-search");
-  if (!overlay || !grid || !title || !search) return;
-  const openCategory = key => {
-    const group = groups.find(g => g.key === key);
-    if (!group) return;
-    title.textContent = group.title;
-    search.value = "";
-    const draw = () => {
-      const q = search.value.trim().toLowerCase();
-      const shown = group.items.filter(l => `${l.name} ${l.creator}`.toLowerCase().includes(q));
-      grid.innerHTML = shown.map(level => `<a class="category-level" href="level.html?id=${encodeURIComponent(level.id)}"><span class="category-level-rank">#${Number(level.rank)}</span><span>${escapeHTML(level.name)}</span></a>`).join("") || '<div class="category-empty">No matching levels.</div>';
-    };
-    draw(); search.oninput = draw;
-    overlay.classList.add("open"); overlay.setAttribute("aria-hidden","false");
-    document.body.classList.add("modal-open"); search.focus();
-    document.querySelectorAll(".category-button").forEach(b => b.classList.toggle("selected", b.dataset.category === key));
-  };
-  document.querySelectorAll(".category-button").forEach(button => button.onclick = () => {
-    if (overlay.classList.contains("open") && button.classList.contains("selected")) closeCategory();
-    else openCategory(button.dataset.category);
-  });
-  function closeCategory() {
-    overlay.classList.remove("open"); overlay.setAttribute("aria-hidden","true");
-    document.body.classList.remove("modal-open");
-    document.querySelectorAll(".category-button").forEach(b => b.classList.remove("selected"));
-  }
-  document.getElementById("close-category-modal").onclick = closeCategory;
-  overlay.onclick = e => { if (e.target === overlay) closeCategory(); };
-  document.addEventListener("keydown", e => { if (e.key === "Escape") closeCategory(); });
-}
-
-function renderPacks() {
-  const target = document.getElementById("pack-list");
-  if (!target) return;
+function renderCategoryModal() {
+  const target = document.getElementById("category-modal-list");
+  if (!target || !activeCategory) return;
   target.innerHTML = "";
-  if (!packs.length) { target.innerHTML = '<div class="no-victors">No packs have been added yet.</div>'; return; }
-  packs.forEach((pack, i) => {
-    const card = document.createElement("a");
-    card.className = "pack-card";
-    card.href = `pack.html?id=${encodeURIComponent(pack.id)}`;
-    const color = safeColor(pack.color);
-    const end = pack.gradient ? safeColor(pack.gradient) : color;
-    card.style.setProperty("--pack-color", color);
-    card.style.setProperty("--pack-end", end);
-    card.innerHTML = `<span class="pack-position">#${i + 1}</span><div class="pack-card-info"><strong>${escapeHTML(pack.name)}</strong><small>${(pack.levelIds || []).length} LEVELS</small></div><span class="pack-arrow">→</span>`;
-    target.appendChild(card);
+  const sorted = [...levels].sort((a,b) => Number(a.rank)-Number(b.rank));
+  const visible = sorted.filter(level => {
+    if (categoryFor(level) !== activeCategory) return false;
+    const query = `${level.name || ""} ${level.creator || ""} ${level.verifier || ""} ${level.rank || ""}`.toLowerCase();
+    return !categoryFilter || query.includes(categoryFilter);
   });
-}
-function safeColor(value) { return /^#[0-9a-fA-F]{6}$/.test(value || "") ? value : "#55aaff"; }
-
-function calculatePlayerPoints(player) {
-  let total = 0;
-
-  levels.forEach(level => {
-    const victors = Array.isArray(level.victors) ? level.victors : [];
-    const completedNormally = victors.includes(player.name);
-    const isVerifier = level.verifier === player.name;
-
-    if (!SSCLPoints.isLegacy(level) && (completedNormally || isVerifier)) total += level.points;
-  });
-
-  return Number(total.toFixed(2));
-}
-
-function renderLeaderboard() {
-  playerList.innerHTML = "";
-
-  const rankedPlayers = players
-    .map(player => ({ ...player, points: calculatePlayerPoints(player) }))
-    .sort((a, b) => b.points !== a.points ? b.points - a.points : a.name.localeCompare(b.name));
-
-  rankedPlayers.forEach((player, index) => {
-    const row = document.createElement("a");
-    row.className = "player-card";
-    row.href = `player.html?name=${encodeURIComponent(player.name)}`;
-    row.innerHTML = `
-      <div class="player-rank">#${index + 1}</div>
-      <div class="player-name">${escapeHTML(player.name)}</div>
-      <div class="player-points">${SSCLPoints.formatPointsHTML(player.points)} Points <span aria-hidden="true">›</span></div>
-    `;
-    playerList.appendChild(row);
-  });
-}
-
-document.querySelectorAll(".nav-button[data-page]").forEach(button => {
-  button.addEventListener("click", () => {
-    document.querySelectorAll(".nav-button[data-page]").forEach(btn => btn.classList.remove("active"));
-    document.querySelectorAll(".page").forEach(page => page.classList.remove("active-page"));
-    button.classList.add("active");
-    document.getElementById(`${button.dataset.page}-page`).classList.add("active-page");
-  });
-});
-const leaderboardLink = document.getElementById("sidebar-leaderboard-link");
-if (leaderboardLink) leaderboardLink.addEventListener("click", event => {
-  event.preventDefault();
-  document.querySelector('.nav-button[data-page="leaderboard"]').click();
-});
-const themeToggle = document.getElementById("theme-toggle");
-function applyTheme(theme) {
-  document.documentElement.dataset.theme = theme;
-  if (themeToggle) {
-    themeToggle.textContent = theme === "dark" ? "☼" : "☾";
-    themeToggle.setAttribute("aria-label", theme === "dark" ? "Switch to light mode" : "Switch to dark mode");
-    themeToggle.title = theme === "dark" ? "Switch to light mode" : "Switch to dark mode";
+  if (!visible.length) {
+    target.innerHTML = `<div class="empty-category">${categoryFilter ? "No levels match your search." : "There are no levels in this section yet."}</div>`;
+    return;
   }
+  visible.forEach(level => target.appendChild(createLevelCard(level)));
 }
-applyTheme(localStorage.getItem("sscl-theme") || "dark");
-if (themeToggle) themeToggle.addEventListener("click", () => {
-  const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
-  localStorage.setItem("sscl-theme", next); applyTheme(next);
+
+function openCategory(category) {
+  activeCategory = category;
+  categoryFilter = "";
+  const input = document.getElementById("category-filter");
+  if (input) input.value = "";
+  const names = {main:"Main List",extended:"Extended List",legacy:"Legacy List"};
+  document.getElementById("category-modal-title").textContent = names[category];
+  document.getElementById("category-modal").classList.add("open");
+  document.getElementById("category-modal").setAttribute("aria-hidden", "false");
+  document.querySelectorAll(".category-tab").forEach(tab => tab.classList.toggle("active", tab.dataset.category === category));
+  renderCategoryModal();
+  input?.focus();
+}
+
+function closeCategory() {
+  activeCategory = null;
+  const modal = document.getElementById("category-modal");
+  modal?.classList.remove("open");
+  modal?.setAttribute("aria-hidden", "true");
+  document.querySelectorAll(".category-tab").forEach(tab => tab.classList.remove("active"));
+}
+
+function showPage(pageName) {
+  document.querySelectorAll(".tabs .nav-button[data-page]").forEach(btn => btn.classList.toggle("active", btn.dataset.page === pageName));
+  document.querySelectorAll(".page").forEach(page => page.classList.toggle("active-page", page.id === `${pageName}-page`));
+  document.querySelector(".list-category-tabs")?.classList.toggle("is-hidden", pageName !== "list");
+  if (pageName !== "list") closeCategory();
+}
+document.querySelectorAll(".tabs .nav-button[data-page]").forEach(button => button.addEventListener("click", () => showPage(button.dataset.page)));
+document.querySelectorAll(".category-tab").forEach(button => button.addEventListener("click", () => {
+  if (activeCategory === button.dataset.category) closeCategory();
+  else openCategory(button.dataset.category);
+}));
+document.querySelectorAll("[data-close-category]").forEach(button => button.addEventListener("click", closeCategory));
+document.getElementById("category-filter")?.addEventListener("input", event => {
+  categoryFilter = event.target.value.trim().toLowerCase();
+  renderCategoryModal();
 });
+document.getElementById("clear-category-filter")?.addEventListener("click", () => {
+  const input = document.getElementById("category-filter");
+  if (input) { input.value = ""; categoryFilter = ""; renderCategoryModal(); input.focus(); }
+});
+document.addEventListener("keydown", event => { if (event.key === "Escape" && activeCategory) closeCategory(); });
+
+// Dark mode is the default. Persist the selected theme between visits.
+const themeToggle = document.getElementById("theme-toggle");
+function setTheme(theme) {
+  document.documentElement.dataset.theme = theme;
+  const light = theme === "light";
+  if (themeToggle) {
+    themeToggle.innerHTML = `<span class="theme-icon" aria-hidden="true">${light ? "☾" : "☼"}</span>`;
+    themeToggle.setAttribute("aria-label", light ? "Switch to dark mode" : "Switch to light mode");
+    themeToggle.title = light ? "Switch to dark mode" : "Switch to light mode";
+  }
+  try { localStorage.setItem("sscl-theme", theme); } catch (_) {}
+}
+let savedTheme = "dark";
+try { savedTheme = localStorage.getItem("sscl-theme") || "dark"; } catch (_) {}
+setTheme(savedTheme === "light" ? "light" : "dark");
+themeToggle?.addEventListener("click", () => setTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark"));
 
 function escapeHTML(value) {
   return String(value ?? "")
@@ -187,10 +159,9 @@ function escapeHTML(value) {
 }
 function escapeAttribute(value) { return escapeHTML(value); }
 
-if (location.hash === "#leaderboard") {
-  document.querySelector('.nav-button[data-page="leaderboard"]').click();
-}
+if (location.hash === "#leaderboard") showPage("leaderboard");
 if (location.hash === "#packs") {
-  document.querySelector('.nav-button[data-page="packs"]').click();
+  document.getElementById("list-page").classList.remove("active-page");
+  document.getElementById("packs-page").classList.add("active-page");
 }
 loadData();

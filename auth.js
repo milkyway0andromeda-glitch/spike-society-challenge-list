@@ -52,7 +52,7 @@ async function setupAuthNav() {
 
   const session = getAuthSession();
   if (!session) {
-    slot.innerHTML = `<button class="nav-button auth-button" id="github-signin">SIGN IN WITH GITHUB</button>`;
+    slot.innerHTML = `<button class="nav-button auth-button" id="github-signin">SIGN IN</button>`;
     document.getElementById("github-signin").addEventListener("click", signInWithGitHub);
     return;
   }
@@ -64,12 +64,13 @@ async function setupAuthNav() {
     if (user.canMod) {
       slot.innerHTML = `<a class="nav-button mod-nav" href="mod.html">MOD</a>`;
     } else {
+      // Do not expose a username/profile control in the public navigation.
       slot.innerHTML = "";
     }
   } catch (error) {
     console.error(error);
     sessionStorage.removeItem(SESSION_KEY);
-    slot.innerHTML = `<button class="nav-button auth-button" id="github-signin">SIGN IN WITH GITHUB</button>`;
+    slot.innerHTML = `<button class="nav-button auth-button" id="github-signin">SIGN IN</button>`;
     document.getElementById("github-signin").addEventListener("click", signInWithGitHub);
   }
 }
