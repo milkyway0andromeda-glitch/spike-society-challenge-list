@@ -427,3 +427,6 @@ html[data-theme="light"] .category-modal-header { border-color:#d5d9e1; }
   .category-modal-filter { margin:10px; }
 }
 @media(max-width:380px) { .category-modal-grid { grid-template-columns:1fr; } }
+
+/* Packs shortcut sits above the leaderboard shortcut in the list sidebar. */
+.packs-promo { margin-bottom: 14px; }

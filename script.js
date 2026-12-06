@@ -9,10 +9,13 @@ let categoryFilter = "";
 
 async function loadData() {
   try {
+    // Resolve data beside this script so GitHub Pages works from both a
+    // project subpath and a custom-domain root.
+    const projectBase = new URL(".", window.location.href);
     const [levelResponse, playerResponse, packResponse] = await Promise.all([
-      fetch("data/levels.json"),
-      fetch("data/players.json"),
-      fetch("data/packs.json").catch(() => null)
+      fetch(new URL("data/levels.json", projectBase)),
+      fetch(new URL("data/players.json", projectBase)),
+      fetch(new URL("data/packs.json", projectBase)).catch(() => null)
     ]);
 
     if (!levelResponse.ok) throw new Error(`levels.json returned ${levelResponse.status}`);
@@ -27,7 +30,7 @@ async function loadData() {
     renderPacks();
   } catch (error) {
     console.error(error);
-    const message = `<div class="error-message">Failed to load challenge data.</div>`;
+    const message = `<div class="error-message">Failed to load challenge data. Please refresh the page or check that the site data files are available.</div>`;
     levelList.innerHTML = message;
     playerList.innerHTML = message;
   }
@@ -45,9 +48,7 @@ function createLevelCard(level) {
   if (!legacy) card.href = `level.html?id=${encodeURIComponent(level.id)}`;
   card.innerHTML = `
     <div class="level-rank">#${Number(level.rank)}</div>
-    <div class="level-image-wrap"><img class="level-image" src="${escapeAttribute(level.image)}" alt="${escapeAttribute(level.name)} thumbnail" loading="lazy"></div>
-    <div class="level-info"><div class="level-name">${escapeHTML(level.name)}</div><div class="level-creator">Created by ${escapeHTML(level.creator)}</div></div>
-    ${legacy ? "" : `<div class="level-side"><div class="level-points">${SSCLPoints.formatPointsHTML(level.points)}<span class="points-label">POINTS</span></div></div>`}
+    <div class="level-info"><div class="level-name">${escapeHTML(level.name)}</div><div class="level-creator">Published by ${escapeHTML(level.creator)}</div></div>
   `;
   return card;
 }
