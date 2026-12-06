@@ -1,10 +1,73 @@
 [
   {
+    "id": "rupture",
+    "gdId": 153534489,
+    "rank": 1,
+    "name": "Rupture",
+    "points": 50,
+    "creator": "AegisXD0",
+    "verifier": "AegisXD0",
+    "video": "https://youtu.be/aWuSI8-CiK0",
+    "image": "images/rupture.jpg",
+    "victors": [],
+    "positionHistory": [
+      {
+        "rank": 1,
+        "date": "2026-12-05T19:40:49.506Z",
+        "type": "added"
+      },
+      {
+        "rank": 2,
+        "date": "2026-12-06T02:31:40.222Z",
+        "type": "moved"
+      },
+      {
+        "rank": 1,
+        "date": "2026-12-06T02:34:24.526Z",
+        "type": "moved"
+      }
+    ]
+  },
+  {
+    "id": "azarus",
+    "gdId": 151320905,
+    "rank": 2,
+    "name": "Azarus",
+    "points": 47.77,
+    "creator": "AegisXD0",
+    "verifier": "AegisXD0",
+    "video": "https://youtu.be/_3wxKubTYQI",
+    "image": "images/azarus.png",
+    "victors": [],
+    "positionHistory": [
+      {
+        "rank": 1,
+        "date": "2026-11-07T03:54:53.933Z",
+        "type": "added"
+      },
+      {
+        "rank": 2,
+        "date": "2026-11-19T00:35:22.770Z",
+        "type": "moved"
+      },
+      {
+        "rank": 3,
+        "date": "2026-12-05T19:40:49.506Z",
+        "type": "moved"
+      },
+      {
+        "rank": 2,
+        "date": "2026-12-06T02:34:24.526Z",
+        "type": "moved"
+      }
+    ]
+  },
+  {
     "id": "path-of-corruption",
     "gdId": 146801652,
-    "rank": 1,
+    "rank": 3,
     "name": "Path Of Corruption",
-    "points": 50,
+    "points": 45.57,
     "creator": "Floppa",
     "verifier": "ChillZen",
     "video": "https://youtu.be/9FOC9cv5y5g",
@@ -25,58 +88,10 @@
         "rank": 1,
         "date": "2026-12-06T02:31:40.222Z",
         "type": "moved"
-      }
-    ]
-  },
-  {
-    "id": "rupture",
-    "gdId": 153534489,
-    "rank": 2,
-    "name": "Rupture",
-    "points": 47.77,
-    "creator": "AegisXD0",
-    "verifier": "AegisXD0",
-    "video": "https://youtu.be/aWuSI8-CiK0",
-    "image": "images/rupture.jpg",
-    "victors": [],
-    "positionHistory": [
-      {
-        "rank": 1,
-        "date": "2026-12-05T19:40:49.506Z",
-        "type": "added"
-      },
-      {
-        "rank": 2,
-        "date": "2026-12-06T02:31:40.222Z",
-        "type": "moved"
-      }
-    ]
-  },
-  {
-    "id": "azarus",
-    "gdId": 151320905,
-    "rank": 3,
-    "name": "Azarus",
-    "points": 45.57,
-    "creator": "AegisXD0",
-    "verifier": "AegisXD0",
-    "video": "https://youtu.be/_3wxKubTYQI",
-    "image": "images/azarus.png",
-    "victors": [],
-    "positionHistory": [
-      {
-        "rank": 1,
-        "date": "2026-11-07T03:54:53.933Z",
-        "type": "added"
-      },
-      {
-        "rank": 2,
-        "date": "2026-11-19T00:35:22.770Z",
-        "type": "moved"
       },
       {
         "rank": 3,
-        "date": "2026-12-05T19:40:49.506Z",
+        "date": "2026-12-06T02:34:24.526Z",
         "type": "moved"
       }
     ]
