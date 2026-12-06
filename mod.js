@@ -865,27 +865,36 @@ function recordPositionHistoryForSave() {
       continue;
     }
     if (!previous) {
-      const overtaken = levels.filter(other => other.id !== level.id &&
-        !SSCLPoints.isLegacy(other) && Number(other.rank) > Number(level.rank) &&
-        !previousFor(other));
-      level.positionHistory = [{rank:level.rank,date:now,type:"added",
-        ...(overtaken.length ? {causeLevelNames:overtaken.map(other => other.name)} : {})}];
-    } else {
-      if (Number(previous.rank) !== Number(level.rank)) {
-        if (!history.length) history.push({rank:previous.rank,date:null,type:"initial"});
-        const movedAbove = Number(level.rank) > Number(previous.rank)
-          ? levels.filter(other => {
-              if (other.id === level.id || SSCLPoints.isLegacy(other)) return false;
-              const oldOther = previousFor(other);
-              return Number(other.rank) < Number(level.rank) &&
-                (!oldOther || Number(oldOther.rank) > Number(previous.rank));
-            })
-          : [];
-        history.push({rank:level.rank,date:now,type:"moved",
-          ...(movedAbove.length ? {causeLevelNames:movedAbove.map(other => other.name)} : {})});
-      }
-      level.positionHistory = history;
+      level.positionHistory = [{rank:level.rank,date:now,type:"added"}];
+      continue;
     }
+    if (Number(previous.rank) !== Number(level.rank)) {
+      if (!history.length) history.push({rank:previous.rank,date:null,type:"initial"});
+      const previousRank = Number(previous.rank);
+      const currentRank = Number(level.rank);
+      const causeEvents = [];
+      for (const other of levels) {
+        if (other.id === level.id || SSCLPoints.isLegacy(other)) continue;
+        const oldOther = previousFor(other);
+        const newRank = Number(other.rank);
+        if (currentRank > previousRank) {
+          // This level fell: identify newly placed or moved levels that crossed above it.
+          if (!oldOther && newRank < currentRank) {
+            causeEvents.push({name:other.name,type:"added",direction:"above"});
+          } else if (oldOther && Number(oldOther.rank) > previousRank && newRank < currentRank && newRank < Number(oldOther.rank)) {
+            causeEvents.push({name:other.name,type:"moved",direction:"above"});
+          }
+        } else {
+          // This level rose: identify levels that were moved down below it.
+          if (oldOther && Number(oldOther.rank) < previousRank && newRank > currentRank && newRank > Number(oldOther.rank)) {
+            causeEvents.push({name:other.name,type:"moved",direction:"below"});
+          }
+        }
+      }
+      const cause = causeEvents.map(item => `${item.name} was ${item.type === "added" ? "placed" : "moved"} ${item.direction}`).join(", ");
+      history.push({rank:level.rank,date:now,type:"moved",...(cause ? {cause,causeEvents} : {})});
+    }
+    level.positionHistory = history;
   }
 }
 

@@ -83,29 +83,35 @@ function renderLevel(level, packs = [], allLevels = []) {
             : diff < 0
               ? `<span class="history-arrow" aria-label="Down">↓</span><span>${Math.abs(diff)}</span>`
               : `<span class="history-no-change">—</span>`;
-          // New history entries store the level(s) that crossed above this one.
-          // For older records, reconstruct the cause from other levels' events on the same date.
-          let cause = typeof entry.cause === "string" && entry.cause.trim()
-            ? entry.cause.trim()
-            : "";
-          const recordedNames = Array.isArray(entry.causeLevelNames) ? entry.causeLevelNames :
-            (entry.causeLevelName ? [entry.causeLevelName] : []);
-          if (!cause && recordedNames.length) cause = recordedNames.join(", ");
-          if (!cause && diff < 0 && entry.date) {
-            const sameDate = value => value && entry.date &&
-              new Date(value).toISOString() === new Date(entry.date).toISOString();
-            const names = allLevels.filter(other => other.id !== level.id)
-              .filter(other => {
-                const events = Array.isArray(other.positionHistory) ? other.positionHistory : [];
-                return events.some((event, eventIndex) => {
-                  if (!sameDate(event.date) || Number(event.rank) >= current) return false;
-                  const olderEvent = events[eventIndex - 1];
-                  return event.type === "added" || (event.type === "moved" && olderEvent &&
-                    Number(olderEvent.rank) > Number(event.rank));
-                });
-              })
-              .map(other => other.name);
-            if (names.length) cause = names.join(", ");
+          // Describe the actual level event that caused this level to change position.
+          let cause = typeof entry.cause === "string" && entry.cause.trim() ? entry.cause.trim() : "";
+          const causeEvents = Array.isArray(entry.causeEvents) ? entry.causeEvents : [];
+          if (!cause && causeEvents.length) {
+            cause = causeEvents.map(item => `${item.name} was ${item.type === "added" ? "placed" : "moved"} ${item.direction}`).join(", ");
+          }
+          if (!cause && entry.date && previous !== null && diff !== 0) {
+            const sameDate = value => {
+              if (!value || !entry.date) return false;
+              const a = Date.parse(value), b = Date.parse(entry.date);
+              return Number.isFinite(a) && Number.isFinite(b) && a === b;
+            };
+            const causes = [];
+            for (const other of allLevels.filter(item => item.id !== level.id)) {
+              const events = Array.isArray(other.positionHistory) ? other.positionHistory : [];
+              events.forEach((event, eventIndex) => {
+                if (!sameDate(event.date)) return;
+                const oldEvent = events[eventIndex - 1];
+                const oldRank = oldEvent ? Number(oldEvent.rank) : null;
+                const newRank = Number(event.rank);
+                if (diff < 0 && newRank < current) {
+                  if (event.type === "added") causes.push(`${other.name} was placed above`);
+                  else if (event.type === "moved" && oldRank !== null && oldRank > previous && newRank < current) causes.push(`${other.name} was moved above`);
+                } else if (diff > 0 && event.type === "moved" && oldRank !== null && oldRank < previous && newRank > current) {
+                  causes.push(`${other.name} was moved below`);
+                }
+              });
+            }
+            if (causes.length) cause = [...new Set(causes)].join(", ");
           }
           if (!cause) cause = previous === null
             ? (entry.type === "added" ? "Added to the list" : "First recorded position")

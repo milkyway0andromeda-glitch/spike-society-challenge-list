@@ -52,7 +52,7 @@ async function setupAuthNav() {
 
   const session = getAuthSession();
   if (!session) {
-    slot.innerHTML = `<button class="nav-button auth-button" id="github-signin">SIGN IN WITH GITHUB</button>`;
+    slot.innerHTML = `<button class="nav-button auth-button" id="github-signin">SIGN IN</button>`;
     document.getElementById("github-signin").addEventListener("click", signInWithGitHub);
     return;
   }
@@ -62,23 +62,15 @@ async function setupAuthNav() {
     if (!user) return setupAuthNav();
 
     if (user.canMod) {
-      slot.innerHTML = `
-        <a class="nav-button mod-nav" href="mod.html">MOD</a>
-        <button class="nav-button auth-user" id="github-signout" title="Signed in as ${escapeAuthHtml(user.login)} — click to sign out">
-          <img src="${escapeAuthHtml(user.avatar)}" alt="" class="auth-avatar">${escapeAuthHtml(user.login)}
-        </button>`;
-      document.getElementById("github-signout").addEventListener("click", signOutGitHub);
+      slot.innerHTML = `<a class="nav-button mod-nav" href="mod.html">MOD</a>`;
     } else {
-      slot.innerHTML = `
-        <button class="nav-button auth-user" id="github-signout" title="Signed in as ${escapeAuthHtml(user.login)} — no MOD access. Click to sign out">
-          <img src="${escapeAuthHtml(user.avatar)}" alt="" class="auth-avatar">${escapeAuthHtml(user.login)}
-        </button>`;
-      document.getElementById("github-signout").addEventListener("click", signOutGitHub);
+      // Do not expose a username/profile control in the public navigation.
+      slot.innerHTML = "";
     }
   } catch (error) {
     console.error(error);
     sessionStorage.removeItem(SESSION_KEY);
-    slot.innerHTML = `<button class="nav-button auth-button" id="github-signin">SIGN IN WITH GITHUB</button>`;
+    slot.innerHTML = `<button class="nav-button auth-button" id="github-signin">SIGN IN</button>`;
     document.getElementById("github-signin").addEventListener("click", signInWithGitHub);
   }
 }

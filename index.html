@@ -8,16 +8,24 @@
 </head>
 <body>
 <header class="topbar">
-  <div class="brand">SPIKE SOCIETY CHALLENGE LIST</div>
-  <nav class="tabs">
-    <button class="nav-button active" data-page="list">LIST</button>
+  <a class="brand" href="index.html" aria-label="Spike Society home">SPIKE SOCIETY</a>
+  <nav class="tabs" aria-label="Main navigation">
+    <button class="nav-button active" data-page="list">CHALLENGE LIST</button>
     <button class="nav-button" data-page="leaderboard">LEADERBOARD</button>
-    <button class="nav-button" data-page="packs">PACKS</button>
-    <span id="auth-nav-slot" class="auth-nav-slot"></span>
   </nav>
+  <div class="topbar-actions">
+    <span id="auth-nav-slot" class="auth-nav-slot"></span>
+    <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to light mode" title="Switch to light mode"><span class="theme-icon" aria-hidden="true">☼</span></button>
+  </div>
 </header>
 <main>
   <section id="list-page" class="page active-page">
+    <nav class="list-category-tabs" aria-label="Challenge list category">
+      <button class="category-tab active" data-category="main">Main List</button>
+      <button class="category-tab" data-category="extended">Extended List</button>
+      <button class="category-tab" data-category="legacy">Legacy List</button>
+    </nav>
+    <div class="list-filter-wrap"><span aria-hidden="true">⌕</span><input id="level-filter" type="search" placeholder="Filter levels..." autocomplete="off"><button id="clear-level-filter" type="button" aria-label="Clear filter">×</button></div>
     <div class="list-page-layout">
       <div id="level-list"></div>
       <aside class="list-sidebar" aria-label="Challenge list information">
@@ -25,7 +33,7 @@
           <h2>List Moderators</h2>
           <p class="sidebar-description">Contact any of these people if you have problems with the list or want to see a specific change.</p>
           <div class="editor-names">
-            <div>limetime03, mrmaowmaow</div>
+            <div><strong>limetime03</strong>, mrmaowmaow, lmb4 </div>
           </div>
         </section>
         <section class="sidebar-panel leaderboard-promo">
