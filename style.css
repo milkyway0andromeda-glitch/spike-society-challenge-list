@@ -23,7 +23,8 @@ main{width:min(1120px,calc(100% - 30px));margin:0 auto;padding:38px 0 60px}
 .level-image{width:100%;height:100%;display:block;object-fit:cover;object-position:center}
 .level-info{min-width:0;padding:20px 24px;display:flex;flex-direction:column;justify-content:center}
 .level-name{margin-bottom:10px;font-size:25px;font-weight:900;overflow-wrap:anywhere}
-.level-creator{color:var(--muted);font-size:13px}
+.level-creator,.level-verifier{color:var(--muted);font-size:13px;font-weight:400;line-height:1.45}
+.level-creator strong,.level-verifier strong{font-weight:400}
 .level-side{padding:18px 20px;display:flex;align-items:center;justify-content:flex-end;border-left:1px solid var(--border)}
 .level-points{text-align:right;color:var(--blue);font-size:26px;font-weight:900}
 .level-points > .points-label{display:block;margin-top:3px;color:var(--muted-dark);font-size:10px;letter-spacing:1px}
