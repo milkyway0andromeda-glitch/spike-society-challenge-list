@@ -11,7 +11,9 @@ async function loadData() {
   try {
     // Resolve data beside this script so GitHub Pages works from both a
     // project subpath and a custom-domain root.
-    const projectBase = new URL(".", window.location.href);
+    const scriptElement = document.querySelector('script[src$="script.js"]');
+    const scriptLocation = scriptElement ? scriptElement.src : window.location.href;
+    const projectBase = new URL(".", scriptLocation);
     const [levelResponse, playerResponse, packResponse] = await Promise.all([
       fetch(new URL("data/levels.json", projectBase)),
       fetch(new URL("data/players.json", projectBase)),
@@ -71,6 +73,60 @@ function renderLevels() {
     sectionLevels.forEach(level => levelList.appendChild(createLevelCard(level)));
   });
 }
+
+function renderPacks() {
+  const target = document.getElementById("pack-list");
+  if (!target) return;
+  target.innerHTML = "";
+  if (!packs.length) { target.innerHTML = '<div class="no-victors">No packs have been added yet.</div>'; return; }
+  packs.forEach((pack, i) => {
+    const card = document.createElement("a");
+    card.className = "pack-card";
+    card.href = `pack.html?id=${encodeURIComponent(pack.id)}`;
+    const color = safeColor(pack.color);
+    const end = pack.gradient ? safeColor(pack.gradient) : color;
+    card.style.setProperty("--pack-color", color);
+    card.style.setProperty("--pack-end", end);
+    card.innerHTML = `<span class="pack-position">#${i + 1}</span><div class="pack-card-info"><strong>${escapeHTML(pack.name)}</strong><small>${(pack.levelIds || []).length} LEVELS</small></div><span class="pack-arrow">→</span>`;
+    target.appendChild(card);
+  });
+}
+function safeColor(value) { return /^#[0-9a-fA-F]{6}$/.test(value || "") ? value : "#55aaff"; }
+
+function calculatePlayerPoints(player) {
+  let total = 0;
+
+  levels.forEach(level => {
+    const victors = Array.isArray(level.victors) ? level.victors : [];
+    const completedNormally = victors.includes(player.name);
+    const isVerifier = level.verifier === player.name;
+
+    if (!SSCLPoints.isLegacy(level) && (completedNormally || isVerifier)) total += level.points;
+  });
+
+  return Number(total.toFixed(2));
+}
+
+function renderLeaderboard() {
+  playerList.innerHTML = "";
+
+  const rankedPlayers = players
+    .map(player => ({ ...player, points: calculatePlayerPoints(player) }))
+    .sort((a, b) => b.points !== a.points ? b.points - a.points : a.name.localeCompare(b.name));
+
+  rankedPlayers.forEach((player, index) => {
+    const row = document.createElement("a");
+    row.className = "player-card";
+    row.href = `player.html?name=${encodeURIComponent(player.name)}`;
+    row.innerHTML = `
+      <div class="player-rank">#${index + 1}</div>
+      <div class="player-name">${escapeHTML(player.name)}</div>
+      <div class="player-points">${SSCLPoints.formatPointsHTML(player.points)} Points <span aria-hidden="true">›</span></div>
+    `;
+    playerList.appendChild(row);
+  });
+}
+
 
 function renderCategoryModal() {
   const target = document.getElementById("category-modal-list");

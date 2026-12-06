@@ -407,14 +407,13 @@ html[data-theme="light"] .sidebar-description, html[data-theme="light"] .level-c
 .category-modal-filter input { flex:1; min-width:0; height:100%; border:0; outline:0; background:transparent; color:var(--text); font:inherit; }
 .category-modal-filter button { border:0; background:transparent; color:var(--muted); font-size:22px; cursor:pointer; }
 .category-modal-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; overflow:auto; padding:0 20px 20px; }
-.category-modal-grid .level-card { min-height:0; margin:0; grid-template-columns:42px minmax(0,1fr); grid-template-rows:100px auto; border-radius:5px; }
-.category-modal-grid .level-rank { grid-column:1; grid-row:1 / span 2; display:flex; align-items:center; justify-content:center; font-size:14px; }
-.category-modal-grid .level-image-wrap { grid-column:2; grid-row:1; height:100px; overflow:hidden; }
-.category-modal-grid .level-info { grid-column:2; grid-row:2; min-width:0; padding:9px 10px 11px; }
-.category-modal-grid .level-name { font-size:14px; }
-.category-modal-grid .level-creator { font-size:11px; }
-.category-modal-grid .level-side { display:none; }
-.category-modal-grid .legacy-level-card { grid-template-rows:100px auto; }
+.category-modal-grid .level-card { min-height:88px; height:auto; margin:0; padding:12px 14px; display:flex; flex-direction:column; align-items:flex-start; justify-content:center; gap:5px; border-radius:5px; }
+.category-modal-grid .level-rank { display:block; order:0; font-size:13px; line-height:1.2; font-weight:900; }
+.category-modal-grid .level-info { display:flex; order:1; min-width:0; width:100%; padding:0; gap:3px; }
+.category-modal-grid .level-name { display:block; margin:0; color:var(--text); font-size:15px; line-height:1.25; font-weight:800; overflow-wrap:anywhere; }
+.category-modal-grid .level-creator { display:block; color:var(--muted); font-size:11px; line-height:1.3; }
+.category-modal-grid .level-side, .category-modal-grid .level-image-wrap { display:none !important; }
+.category-modal-grid .legacy-level-card { display:flex; }
 .category-modal-grid .empty-category { grid-column:1/-1; }
 html[data-theme="light"] .category-modal-panel { background:#f1f2f5; }
 html[data-theme="light"] .category-modal-header { border-color:#d5d9e1; }
