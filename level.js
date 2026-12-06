@@ -17,7 +17,7 @@ async function loadLevel() {
     const level = levels.find(item => String(item.id) === String(levelId));
     if (!level) throw new Error(`Challenge "${levelId}" was not found.`);
 
-    renderLevel(level, packs, levels);
+    renderLevel(level, packs);
   } catch (error) {
     console.error(error);
   levelPage.innerHTML = `
@@ -29,7 +29,7 @@ async function loadLevel() {
   }
 }
 
-function renderLevel(level, packs = [], allLevels = []) {
+function renderLevel(level, packs = []) {
   document.title = `${level.name} - Spike Society Challenge List`;
 
   const youtubeEmbed = getYouTubeEmbedURL(level.video);
@@ -83,41 +83,13 @@ function renderLevel(level, packs = [], allLevels = []) {
             : diff < 0
               ? `<span class="history-arrow" aria-label="Down">↓</span><span>${Math.abs(diff)}</span>`
               : `<span class="history-no-change">—</span>`;
-          // Describe the actual level event that caused this level to change position.
-          let cause = typeof entry.cause === "string" && entry.cause.trim() ? entry.cause.trim() : "";
-          const causeEvents = Array.isArray(entry.causeEvents) ? entry.causeEvents : [];
-          if (!cause && causeEvents.length) {
-            cause = causeEvents.map(item => `${item.name} was ${item.type === "added" ? "placed" : "moved"} ${item.direction}`).join(", ");
-          }
-          if (!cause && entry.date && previous !== null && diff !== 0) {
-            const sameDate = value => {
-              if (!value || !entry.date) return false;
-              const a = Date.parse(value), b = Date.parse(entry.date);
-              return Number.isFinite(a) && Number.isFinite(b) && a === b;
-            };
-            const causes = [];
-            for (const other of allLevels.filter(item => item.id !== level.id)) {
-              const events = Array.isArray(other.positionHistory) ? other.positionHistory : [];
-              events.forEach((event, eventIndex) => {
-                if (!sameDate(event.date)) return;
-                const oldEvent = events[eventIndex - 1];
-                const oldRank = oldEvent ? Number(oldEvent.rank) : null;
-                const newRank = Number(event.rank);
-                if (diff < 0 && newRank < current) {
-                  if (event.type === "added") causes.push(`${other.name} was placed above`);
-                  else if (event.type === "moved" && oldRank !== null && oldRank > previous && newRank < current) causes.push(`${other.name} was moved above`);
-                } else if (diff > 0 && event.type === "moved" && oldRank !== null && oldRank < previous && newRank > current) {
-                  causes.push(`${other.name} was moved below`);
-                }
-              });
-            }
-            if (causes.length) cause = [...new Set(causes)].join(", ");
-          }
-          if (!cause) cause = previous === null
-            ? (entry.type === "added" ? "Added to the list" : "First recorded position")
-            : diff > 0 ? `Moved up to #${current}`
-            : diff < 0 ? `Moved down to #${current}`
-            : "Position unchanged";
+          const cause = typeof entry.cause === "string" && entry.cause.trim()
+            ? entry.cause.trim()
+            : previous === null
+              ? (entry.type === "added" ? "Added to the list" : "First recorded position")
+              : diff > 0 ? `Moved up to #${current}`
+              : diff < 0 ? `Moved down to #${current}`
+              : "Position unchanged";
           const date = entry.date && !Number.isNaN(Date.parse(entry.date))
             ? new Date(entry.date).toLocaleDateString("en-US", { year: "numeric", month: "numeric", day: "numeric" })
             : "Date unavailable";

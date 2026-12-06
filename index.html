@@ -8,47 +8,40 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="index.html" aria-label="Spike Society home">SPIKE SOCIETY</a>
-  <nav class="tabs" aria-label="Main navigation">
+  <a class="brand" href="index.html">SPIKE SOCIETY</a>
+  <nav class="tabs">
     <button class="nav-button active" data-page="list">CHALLENGE LIST</button>
     <button class="nav-button" data-page="leaderboard">LEADERBOARD</button>
-  </nav>
-  <div class="topbar-actions">
+    <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light mode" title="Switch to light mode">☼</button>
     <span id="auth-nav-slot" class="auth-nav-slot"></span>
-    <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to light mode" title="Switch to light mode"><span class="theme-icon" aria-hidden="true">☼</span></button>
-  </div>
+  </nav>
 </header>
 <main>
   <section id="list-page" class="page active-page">
-    <nav class="list-category-tabs" aria-label="Challenge list category">
-      <button class="category-tab active" data-category="main">Main List</button>
-      <button class="category-tab" data-category="extended">Extended List</button>
-      <button class="category-tab" data-category="legacy">Legacy List</button>
-    </nav>
-    <div class="list-filter-wrap"><span aria-hidden="true">⌕</span><input id="level-filter" type="search" placeholder="Filter levels..." autocomplete="off"><button id="clear-level-filter" type="button" aria-label="Clear filter">×</button></div>
-    <div class="list-page-layout">
-      <div id="level-list"></div>
-      <aside class="list-sidebar" aria-label="Challenge list information">
-        <section class="sidebar-panel list-editors-panel">
-          <h2>List Moderators</h2>
-          <p class="sidebar-description">Contact any of these people if you have problems with the list or want to see a specific change.</p>
-          <div class="editor-names">
-            <div><strong>limetime03</strong>, mrmaowmaow, lmb4 </div>
-          </div>
-        </section>
-        <section class="sidebar-panel leaderboard-promo">
-          <h2>Leaderboard</h2>
-          <p class="sidebar-description">See the players who have completed the most challenges and compare your points with everyone else.</p>
-          <a class="sidebar-action" href="index.html#leaderboard">Open the leaderboard!</a>
-        </section>
+    <div class="list-layout">
+      <div class="list-main">
+        <div class="category-tabs" aria-label="Challenge list categories">
+          <button class="category-button" data-category="main">Main List</button>
+          <button class="category-button" data-category="extended">Extended List</button>
+          <button class="category-button" data-category="legacy">Legacy List</button>
+        </div>
+        <div id="level-list"></div>
+      </div>
+      <aside class="list-sidebar">
+        <section class="sidebar-panel"><h2>LIST MODS</h2><div id="list-mods-content">List moderation and placement decisions.</div></section>
+        <a class="leaderboard-cta" href="#leaderboard" id="sidebar-leaderboard-link"><span>LEADERBOARD</span><strong>View player rankings →</strong></a>
       </aside>
+    </div>
+    <div class="category-overlay" id="category-overlay" aria-hidden="true">
+      <div class="category-modal" role="dialog" aria-modal="true" aria-labelledby="category-modal-title">
+        <div class="category-modal-header"><h2 id="category-modal-title">MAIN LIST</h2><button type="button" id="close-category-modal" aria-label="Close">×</button></div>
+        <input id="category-search" type="search" placeholder="Search levels..." autocomplete="off">
+        <div id="category-grid" class="category-grid"></div>
+      </div>
     </div>
   </section>
   <section id="leaderboard-page" class="page">
-    <div class="page-header">
-      <h1>Leaderboard</h1>
-      <p>Points are calculated automatically from completed challenges.</p>
-    </div>
+
     <div id="player-list" class="leaderboard"></div>
   </section>
   <section id="packs-page" class="page">
