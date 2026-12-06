@@ -39,43 +39,9 @@
     ]
   },
   {
-    "id": "rupture",
-    "gdId": 153534489,
-    "rank": 2,
-    "name": "Rupture",
-    "points": 47.77,
-    "creator": "AegisXD0",
-    "verifier": "AegisXD0",
-    "video": "https://youtu.be/aWuSI8-CiK0",
-    "image": "images/rupture.jpg",
-    "victors": [],
-    "positionHistory": [
-      {
-        "rank": 1,
-        "date": "2026-12-05T19:40:49.506Z",
-        "type": "added"
-      },
-      {
-        "rank": 2,
-        "date": "2026-12-06T02:31:40.222Z",
-        "type": "moved"
-      },
-      {
-        "rank": 1,
-        "date": "2026-12-06T02:34:24.526Z",
-        "type": "moved"
-      },
-      {
-        "rank": 2,
-        "date": "2026-12-06T02:35:43.228Z",
-        "type": "moved"
-      }
-    ]
-  },
-  {
     "id": "azarus",
     "gdId": 151320905,
-    "rank": 3,
+    "rank": 2,
     "name": "Azarus",
     "points": 45.57,
     "creator": "AegisXD0",
@@ -114,7 +80,7 @@
   {
     "id": "i-n-c-e-p-t-i-o-n",
     "gdId": 152088196,
-    "rank": 4,
+    "rank": 3,
     "name": "I N C E P T I O N",
     "points": 43.4,
     "creator": "AegisXD0",
@@ -143,7 +109,7 @@
   {
     "id": "absolute-garbage",
     "gdId": 147540400,
-    "rank": 5,
+    "rank": 4,
     "name": "Absolute Garbage",
     "points": 41.27,
     "creator": "Floppa",
@@ -187,7 +153,7 @@
   {
     "id": "pain-trials",
     "gdId": 148983932,
-    "rank": 6,
+    "rank": 5,
     "name": "Pain Trials",
     "points": 39.18,
     "creator": "Quova",
@@ -233,7 +199,7 @@
   {
     "id": "happi-happi-happi",
     "gdId": 149767547,
-    "rank": 7,
+    "rank": 6,
     "name": "Happi Happi Happi",
     "points": 37.13,
     "creator": "Maow",
@@ -269,7 +235,7 @@
   {
     "id": "path-of-temptation",
     "gdId": 152950353,
-    "rank": 8,
+    "rank": 7,
     "name": "Path Of Temptation",
     "points": 35.11,
     "creator": "Floppa",
@@ -293,7 +259,7 @@
   {
     "id": "mega-trials",
     "gdId": 151948350,
-    "rank": 9,
+    "rank": 8,
     "name": "Mega Trials",
     "points": 33.14,
     "creator": "Quova",
@@ -365,7 +331,7 @@
   {
     "id": "denial",
     "gdId": 149890326,
-    "rank": 10,
+    "rank": 9,
     "name": "Denial",
     "points": 31.21,
     "creator": "Maow",
@@ -432,7 +398,7 @@
   {
     "id": "disphoria",
     "gdId": 148811532,
-    "rank": 11,
+    "rank": 10,
     "name": "Disphoria",
     "points": 29.32,
     "creator": "Maow",
@@ -489,7 +455,7 @@
   {
     "id": "super-clutter",
     "gdId": 148695265,
-    "rank": 12,
+    "rank": 11,
     "name": "Super Clutter",
     "points": 27.48,
     "creator": "Floppa",
@@ -535,7 +501,7 @@
   {
     "id": "unnamed-concrete",
     "gdId": 147091256,
-    "rank": 13,
+    "rank": 12,
     "name": "UNNAMED CONCRETE",
     "points": 25.69,
     "creator": "Muffles",
@@ -593,7 +559,7 @@
   {
     "id": "buff-trials",
     "gdId": 114124401,
-    "rank": 14,
+    "rank": 13,
     "name": "Buff Trials",
     "points": 23.95,
     "creator": "Quova",
@@ -657,7 +623,7 @@
   {
     "id": "just-dancin",
     "gdId": 114083386,
-    "rank": 15,
+    "rank": 14,
     "name": "Just Dancin",
     "points": 22.27,
     "creator": "Cheddar",
@@ -710,7 +676,7 @@
   {
     "id": "fever-dream",
     "gdId": 149744574,
-    "rank": 16,
+    "rank": 15,
     "name": "Fever Dream",
     "points": 20.64,
     "creator": "mrchuppins",
@@ -739,7 +705,7 @@
   {
     "id": "soaring",
     "gdId": 149337183,
-    "rank": 17,
+    "rank": 16,
     "name": "Soaring",
     "points": 19.08,
     "creator": "Maow",
@@ -796,7 +762,7 @@
   {
     "id": "life-corridor",
     "gdId": 150022459,
-    "rank": 18,
+    "rank": 17,
     "name": "Life Corridor",
     "points": 17.58,
     "creator": "mrchuppins",
@@ -853,7 +819,7 @@
   {
     "id": "spring",
     "gdId": 146606522,
-    "rank": 19,
+    "rank": 18,
     "name": "Spring",
     "points": 16.16,
     "creator": "AegisXD0",
@@ -920,7 +886,7 @@
   {
     "id": "4u2beat",
     "gdId": 118045844,
-    "rank": 20,
+    "rank": 19,
     "name": "4u2Beat",
     "points": 14.81,
     "creator": "Muffles",
@@ -994,7 +960,7 @@
   {
     "id": "waveplex",
     "gdId": 149125551,
-    "rank": 21,
+    "rank": 20,
     "name": "WAVEPLEX",
     "points": 13.56,
     "creator": "Floppa",
@@ -1068,7 +1034,7 @@
   {
     "id": "dead-love",
     "gdId": 149168359,
-    "rank": 22,
+    "rank": 21,
     "name": "DEAD LOVE",
     "points": 12.41,
     "creator": "Muffles",
@@ -1141,7 +1107,7 @@
   {
     "id": "ach-funk",
     "gdId": 148859634,
-    "rank": 23,
+    "rank": 22,
     "name": "ACH Funk",
     "points": 11.4,
     "creator": "Maow",
@@ -1214,7 +1180,7 @@
   {
     "id": "absolute-masterpeice",
     "gdId": 147539403,
-    "rank": 24,
+    "rank": 23,
     "name": "Absolute Masterpeice",
     "points": 10.55,
     "creator": "Floppa",
@@ -1287,7 +1253,7 @@
   {
     "id": "true-toppat-material",
     "gdId": 108491792,
-    "rank": 25,
+    "rank": 24,
     "name": "True Toppat Material",
     "points": 10,
     "creator": "Playerano6",
@@ -1360,7 +1326,7 @@
   {
     "id": "the-red-haze",
     "gdId": 146884854,
-    "rank": 26,
+    "rank": 25,
     "name": "The Red Haze",
     "points": 9.75,
     "creator": "Muffles",
@@ -1435,7 +1401,7 @@
   {
     "id": "circuspircus",
     "gdId": 118051289,
-    "rank": 27,
+    "rank": 26,
     "name": "CircusPircus",
     "points": 9.48,
     "creator": "Muffles",
@@ -1505,7 +1471,7 @@
   {
     "id": "light-breeze",
     "gdId": 114725754,
-    "rank": 28,
+    "rank": 27,
     "name": "LIGHT BREEZE",
     "points": 9.22,
     "creator": "Cheddar",
@@ -1573,7 +1539,7 @@
   {
     "id": "huh",
     "gdId": 118138753,
-    "rank": 29,
+    "rank": 28,
     "name": "Huh",
     "points": 8.97,
     "creator": "Quova",
@@ -1642,7 +1608,7 @@
   {
     "id": "ship-challenge",
     "gdId": 148605172,
-    "rank": 30,
+    "rank": 29,
     "name": "Ship Challenge",
     "points": 8.72,
     "creator": "mrchuppins",
@@ -1712,7 +1678,7 @@
   {
     "id": "c",
     "gdId": 114860572,
-    "rank": 31,
+    "rank": 30,
     "name": "C",
     "points": 8.48,
     "creator": "Cheddar",
@@ -1780,7 +1746,7 @@
   {
     "id": "bloodied-grounds",
     "gdId": 151172450,
-    "rank": 32,
+    "rank": 31,
     "name": "Bloodied Grounds",
     "points": 8.25,
     "creator": "Floppa",
@@ -1839,7 +1805,7 @@
   {
     "id": "muffles-challenge",
     "gdId": 115935975,
-    "rank": 33,
+    "rank": 32,
     "name": "Muffles Challenge",
     "points": 8.03,
     "creator": "Myst",
@@ -1916,7 +1882,7 @@
   {
     "id": "gavite-challenge",
     "gdId": 150534963,
-    "rank": 34,
+    "rank": 33,
     "name": "Gavite Challenge",
     "points": 7.81,
     "creator": "AegisXD0",
@@ -1954,7 +1920,7 @@
   {
     "id": "big-steppin",
     "gdId": 114860847,
-    "rank": 35,
+    "rank": 34,
     "name": "Big Steppin",
     "points": 7.6,
     "creator": "Cheddar",
