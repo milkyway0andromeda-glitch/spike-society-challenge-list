@@ -11,11 +11,7 @@ function escapeHTML(value) {
 
 function getCompletedLevels(levels, playerName) {
   return levels
-    .filter(level => {
-      const isVictor = Array.isArray(level.victors)
-        && level.victors.includes(playerName);
-      return !SSCLPoints.isLegacy(level) && (isVictor || level.verifier === playerName);
-    })
+    .filter(level => SSCLPoints.pointsForPlayerLevel(level, playerName) > 0)
     .sort((a, b) => Number(a.rank) - Number(b.rank));
 }
 
@@ -42,7 +38,9 @@ function renderPlayerProfile(player, levels, players) {
   const activeLevels = levels.filter(level => !SSCLPoints.isLegacy(level));
   const mainLevels = activeLevels.filter(level => Number(level.rank) <= SSCLPoints.MAIN_LIST_END);
   const extendedLevels = activeLevels.filter(level => Number(level.rank) > SSCLPoints.MAIN_LIST_END);
-  const completedIds = new Set(completedLevels.map(level => level.id));
+  const completedIds = new Set(completedLevels
+    .filter(level => (Array.isArray(level.victors) && level.victors.includes(player.name)) || level.verifier === player.name)
+    .map(level => level.id));
 
   const completedMainList = mainLevels.length > 0
     && mainLevels.every(level => completedIds.has(level.id));
@@ -55,7 +53,7 @@ function renderPlayerProfile(player, levels, players) {
           <span class="profile-level-rank">#${level.rank}</span>
           <img src="${escapeHTML(level.image)}" alt="" loading="lazy">
           <span class="profile-level-title">${escapeHTML(level.name)}</span>
-          <strong>${SSCLPoints.formatPointsHTML(level.points)} PTS</strong>
+          <strong>${SSCLPoints.formatPointsHTML(SSCLPoints.pointsForPlayerLevel(level, player.name))} PTS</strong>
         </a>
       `).join("")
     : '<div class="no-victors">No completed challenges yet.</div>';
@@ -80,7 +78,7 @@ function renderPlayerProfile(player, levels, players) {
       ${completedExtendedList ? '<div class="extended-list-complete">EXTENDED LIST COMPLETIONIST<span>Completed every challenge on the Extended List!</span></div>' : ""}
     </div>
     <section class="profile-completions">
-      <div class="panel-title">COMPLETED CHALLENGES <span>${completedLevels.length}</span></div>
+      <div class="panel-title">QUALIFYING RECORDS <span>${completedLevels.length}</span></div>
       ${completionRows}
     </section>
   `;

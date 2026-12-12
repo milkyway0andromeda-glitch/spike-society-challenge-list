@@ -118,11 +118,7 @@ function calculatePlayerPoints(player) {
   let total = 0;
 
   levels.forEach(level => {
-    const victors = Array.isArray(level.victors) ? level.victors : [];
-    const completedNormally = victors.includes(player.name);
-    const isVerifier = level.verifier === player.name;
-
-    if (!SSCLPoints.isLegacy(level) && (completedNormally || isVerifier)) total += level.points;
+    total += SSCLPoints.pointsForPlayerLevel(level, player.name);
   });
 
   return Number(total.toFixed(2));
