@@ -16,7 +16,9 @@
         "date": "2026-11-19T00:35:22.770Z",
         "type": "added"
       }
-    ]
+    ],
+    "records": [],
+    "listPercent": 56
   },
   {
     "id": "azarus",
@@ -40,7 +42,9 @@
         "date": "2026-11-19T00:35:22.770Z",
         "type": "moved"
       }
-    ]
+    ],
+    "records": [],
+    "listPercent": 56
   },
   {
     "id": "i-n-c-e-p-t-i-o-n",
@@ -64,7 +68,9 @@
         "date": "2026-11-19T00:35:22.770Z",
         "type": "moved"
       }
-    ]
+    ],
+    "records": [],
+    "listPercent": 56
   },
   {
     "id": "absolute-garbage",
@@ -103,7 +109,9 @@
         "date": "2026-11-19T00:35:22.770Z",
         "type": "moved"
       }
-    ]
+    ],
+    "records": [],
+    "listPercent": 56
   },
   {
     "id": "pain-trials",
@@ -144,7 +152,16 @@
         "date": "2026-11-19T00:35:22.770Z",
         "type": "moved"
       }
-    ]
+    ],
+    "records": [
+      {
+        "player": "AegisXD0",
+        "percent": null,
+        "video": "",
+        "preUpdate": true
+      }
+    ],
+    "listPercent": 56
   },
   {
     "id": "happi-happi-happi",
@@ -175,7 +192,16 @@
         "date": "2026-11-19T00:35:22.770Z",
         "type": "moved"
       }
-    ]
+    ],
+    "records": [
+      {
+        "player": "AegisXD0",
+        "percent": null,
+        "video": "",
+        "preUpdate": true
+      }
+    ],
+    "listPercent": 56
   },
   {
     "id": "path-of-temptation",
@@ -194,7 +220,9 @@
         "date": "2026-11-25T06:56:17.790Z",
         "type": "added"
       }
-    ]
+    ],
+    "records": [],
+    "listPercent": 56
   },
   {
     "id": "mega-trials",
@@ -261,7 +289,22 @@
         "date": "2026-11-25T06:56:17.790Z",
         "type": "moved"
       }
-    ]
+    ],
+    "records": [
+      {
+        "player": "LMB8",
+        "percent": null,
+        "video": "",
+        "preUpdate": true
+      },
+      {
+        "player": "AegisXD0",
+        "percent": null,
+        "video": "",
+        "preUpdate": true
+      }
+    ],
+    "listPercent": 56
   },
   {
     "id": "denial",
@@ -323,7 +366,22 @@
         "date": "2026-11-25T06:56:17.790Z",
         "type": "moved"
       }
-    ]
+    ],
+    "records": [
+      {
+        "player": "AegisXD0",
+        "percent": null,
+        "video": "",
+        "preUpdate": true
+      },
+      {
+        "player": "LimeTime",
+        "percent": null,
+        "video": "",
+        "preUpdate": true
+      }
+    ],
+    "listPercent": 56
   },
   {
     "id": "disphoria",
@@ -375,7 +433,22 @@
         "date": "2026-11-25T06:56:17.790Z",
         "type": "moved"
       }
-    ]
+    ],
+    "records": [
+      {
+        "player": "AegisXD0",
+        "percent": null,
+        "video": "",
+        "preUpdate": true
+      },
+      {
+        "player": "LimeTime",
+        "percent": null,
+        "video": "",
+        "preUpdate": true
+      }
+    ],
+    "listPercent": 56
   },
   {
     "id": "super-clutter",
@@ -416,7 +489,16 @@
         "date": "2026-11-25T06:56:17.790Z",
         "type": "moved"
       }
-    ]
+    ],
+    "records": [
+      {
+        "player": "LimeTime",
+        "percent": null,
+        "video": "",
+        "preUpdate": true
+      }
+    ],
+    "listPercent": 56
   },
   {
     "id": "unnamed-concrete",
@@ -469,7 +551,28 @@
         "date": "2026-11-25T06:56:17.790Z",
         "type": "moved"
       }
-    ]
+    ],
+    "records": [
+      {
+        "player": "Quova",
+        "percent": null,
+        "video": "",
+        "preUpdate": true
+      },
+      {
+        "player": "Maow",
+        "percent": null,
+        "video": "",
+        "preUpdate": true
+      },
+      {
+        "player": "LimeTime",
+        "percent": null,
+        "video": "",
+        "preUpdate": true
+      }
+    ],
+    "listPercent": 56
   },
   {
     "id": "buff-trials",
@@ -528,7 +631,34 @@
         "date": "2026-11-25T06:56:17.790Z",
         "type": "moved"
       }
-    ]
+    ],
+    "records": [
+      {
+        "player": "LMB8",
+        "percent": null,
+        "video": "",
+        "preUpdate": true
+      },
+      {
+        "player": "AegisXD0",
+        "percent": null,
+        "video": "",
+        "preUpdate": true
+      },
+      {
+        "player": "LimeTime",
+        "percent": null,
+        "video": "",
+        "preUpdate": true
+      },
+      {
+        "player": "Maow",
+        "percent": null,
+        "video": "",
+        "preUpdate": true
+      }
+    ],
+    "listPercent": 56
   },
   {
     "id": "just-dancin",
@@ -576,7 +706,28 @@
         "date": "2026-11-25T06:56:17.790Z",
         "type": "moved"
       }
-    ]
+    ],
+    "records": [
+      {
+        "player": "Quova",
+        "percent": null,
+        "video": "",
+        "preUpdate": true
+      },
+      {
+        "player": "LimeTime",
+        "percent": null,
+        "video": "",
+        "preUpdate": true
+      },
+      {
+        "player": "AegisXD0",
+        "percent": null,
+        "video": "",
+        "preUpdate": true
+      }
+    ],
+    "listPercent": 56
   },
   {
     "id": "fever-dream",
@@ -600,7 +751,9 @@
         "date": "2026-11-25T06:56:17.790Z",
         "type": "moved"
       }
-    ]
+    ],
+    "records": [],
+    "listPercent": 56
   },
   {
     "id": "soaring",
@@ -652,7 +805,22 @@
         "date": "2026-11-25T06:56:17.790Z",
         "type": "moved"
       }
-    ]
+    ],
+    "records": [
+      {
+        "player": "AegisXD0",
+        "percent": null,
+        "video": "",
+        "preUpdate": true
+      },
+      {
+        "player": "LimeTime",
+        "percent": null,
+        "video": "",
+        "preUpdate": true
+      }
+    ],
+    "listPercent": 56
   },
   {
     "id": "life-corridor",
@@ -704,7 +872,22 @@
         "date": "2026-11-25T06:56:17.790Z",
         "type": "moved"
       }
-    ]
+    ],
+    "records": [
+      {
+        "player": "AegisXD0",
+        "percent": null,
+        "video": "",
+        "preUpdate": true
+      },
+      {
+        "player": "LimeTime",
+        "percent": null,
+        "video": "",
+        "preUpdate": true
+      }
+    ],
+    "listPercent": 56
   },
   {
     "id": "spring",
@@ -766,7 +949,22 @@
         "date": "2026-11-25T06:56:17.790Z",
         "type": "moved"
       }
-    ]
+    ],
+    "records": [
+      {
+        "player": "AegisXD0",
+        "percent": null,
+        "video": "",
+        "preUpdate": true
+      },
+      {
+        "player": "Maow",
+        "percent": null,
+        "video": "",
+        "preUpdate": true
+      }
+    ],
+    "listPercent": 56
   },
   {
     "id": "4u2beat",
@@ -835,7 +1033,34 @@
         "date": "2026-11-25T06:56:17.790Z",
         "type": "moved"
       }
-    ]
+    ],
+    "records": [
+      {
+        "player": "LMB8",
+        "percent": null,
+        "video": "",
+        "preUpdate": true
+      },
+      {
+        "player": "AegisXD0",
+        "percent": null,
+        "video": "",
+        "preUpdate": true
+      },
+      {
+        "player": "LimeTime",
+        "percent": null,
+        "video": "",
+        "preUpdate": true
+      },
+      {
+        "player": "Maow",
+        "percent": null,
+        "video": "",
+        "preUpdate": true
+      }
+    ],
+    "listPercent": 56
   },
   {
     "id": "waveplex",
@@ -904,7 +1129,34 @@
         "date": "2026-11-25T06:56:17.790Z",
         "type": "moved"
       }
-    ]
+    ],
+    "records": [
+      {
+        "player": "Quova",
+        "percent": null,
+        "video": "",
+        "preUpdate": true
+      },
+      {
+        "player": "Muffles",
+        "percent": null,
+        "video": "",
+        "preUpdate": true
+      },
+      {
+        "player": "LimeTime",
+        "percent": null,
+        "video": "",
+        "preUpdate": true
+      },
+      {
+        "player": "Maow",
+        "percent": null,
+        "video": "",
+        "preUpdate": true
+      }
+    ],
+    "listPercent": 56
   },
   {
     "id": "dead-love",
@@ -972,7 +1224,28 @@
         "date": "2026-11-25T06:56:17.790Z",
         "type": "moved"
       }
-    ]
+    ],
+    "records": [
+      {
+        "player": "AegisXD0",
+        "percent": null,
+        "video": "",
+        "preUpdate": true
+      },
+      {
+        "player": "LimeTime",
+        "percent": null,
+        "video": "",
+        "preUpdate": true
+      },
+      {
+        "player": "Maow",
+        "percent": null,
+        "video": "",
+        "preUpdate": true
+      }
+    ],
+    "listPercent": 56
   },
   {
     "id": "ach-funk",
@@ -1040,7 +1313,28 @@
         "date": "2026-11-25T06:56:17.790Z",
         "type": "moved"
       }
-    ]
+    ],
+    "records": [
+      {
+        "player": "AegisXD0",
+        "percent": null,
+        "video": "",
+        "preUpdate": true
+      },
+      {
+        "player": "Quova",
+        "percent": null,
+        "video": "",
+        "preUpdate": true
+      },
+      {
+        "player": "LimeTime",
+        "percent": null,
+        "video": "",
+        "preUpdate": true
+      }
+    ],
+    "listPercent": 56
   },
   {
     "id": "absolute-masterpeice",
@@ -1108,7 +1402,28 @@
         "date": "2026-11-25T06:56:17.790Z",
         "type": "moved"
       }
-    ]
+    ],
+    "records": [
+      {
+        "player": "LimeTime",
+        "percent": null,
+        "video": "",
+        "preUpdate": true
+      },
+      {
+        "player": "Maow",
+        "percent": null,
+        "video": "",
+        "preUpdate": true
+      },
+      {
+        "player": "Quova",
+        "percent": null,
+        "video": "",
+        "preUpdate": true
+      }
+    ],
+    "listPercent": 56
   },
   {
     "id": "true-toppat-material",
@@ -1176,7 +1491,28 @@
         "date": "2026-11-25T06:56:17.790Z",
         "type": "moved"
       }
-    ]
+    ],
+    "records": [
+      {
+        "player": "AegisXD0",
+        "percent": null,
+        "video": "",
+        "preUpdate": true
+      },
+      {
+        "player": "LimeTime",
+        "percent": null,
+        "video": "",
+        "preUpdate": true
+      },
+      {
+        "player": "Maow",
+        "percent": null,
+        "video": "",
+        "preUpdate": true
+      }
+    ],
+    "listPercent": 56
   },
   {
     "id": "the-red-haze",
@@ -1246,7 +1582,40 @@
         "date": "2026-11-25T06:56:17.790Z",
         "type": "moved"
       }
-    ]
+    ],
+    "records": [
+      {
+        "player": "Quova",
+        "percent": null,
+        "video": "",
+        "preUpdate": true
+      },
+      {
+        "player": "AegisXD0",
+        "percent": null,
+        "video": "",
+        "preUpdate": true
+      },
+      {
+        "player": "LimeTime",
+        "percent": null,
+        "video": "",
+        "preUpdate": true
+      },
+      {
+        "player": "Maow",
+        "percent": null,
+        "video": "",
+        "preUpdate": true
+      },
+      {
+        "player": "Floppa",
+        "percent": null,
+        "video": "",
+        "preUpdate": true
+      }
+    ],
+    "listPercent": 56
   },
   {
     "id": "circuspircus",
@@ -1311,6 +1680,38 @@
         "date": "2026-11-25T06:56:17.790Z",
         "type": "moved"
       }
+    ],
+    "records": [
+      {
+        "player": "Muffles",
+        "percent": null,
+        "video": "",
+        "preUpdate": true
+      },
+      {
+        "player": "AegisXD0",
+        "percent": null,
+        "video": "",
+        "preUpdate": true
+      },
+      {
+        "player": "LMB8",
+        "percent": null,
+        "video": "",
+        "preUpdate": true
+      },
+      {
+        "player": "Quova",
+        "percent": null,
+        "video": "",
+        "preUpdate": true
+      },
+      {
+        "player": "Maow",
+        "percent": null,
+        "video": "",
+        "preUpdate": true
+      }
     ]
   },
   {
@@ -1373,6 +1774,26 @@
         "rank": 27,
         "date": "2026-11-25T06:56:17.790Z",
         "type": "moved"
+      }
+    ],
+    "records": [
+      {
+        "player": "LimeTime",
+        "percent": null,
+        "video": "",
+        "preUpdate": true
+      },
+      {
+        "player": "AegisXD0",
+        "percent": null,
+        "video": "",
+        "preUpdate": true
+      },
+      {
+        "player": "Maow",
+        "percent": null,
+        "video": "",
+        "preUpdate": true
       }
     ]
   },
@@ -1437,6 +1858,32 @@
         "rank": 28,
         "date": "2026-11-25T06:56:17.790Z",
         "type": "moved"
+      }
+    ],
+    "records": [
+      {
+        "player": "LimeTime",
+        "percent": null,
+        "video": "",
+        "preUpdate": true
+      },
+      {
+        "player": "AegisXD0",
+        "percent": null,
+        "video": "",
+        "preUpdate": true
+      },
+      {
+        "player": "Muffles",
+        "percent": null,
+        "video": "",
+        "preUpdate": true
+      },
+      {
+        "player": "Maow",
+        "percent": null,
+        "video": "",
+        "preUpdate": true
       }
     ]
   },
@@ -1503,6 +1950,38 @@
         "date": "2026-11-25T06:56:17.790Z",
         "type": "moved"
       }
+    ],
+    "records": [
+      {
+        "player": "LimeTime",
+        "percent": null,
+        "video": "",
+        "preUpdate": true
+      },
+      {
+        "player": "AegisXD0",
+        "percent": null,
+        "video": "",
+        "preUpdate": true
+      },
+      {
+        "player": "Muffles",
+        "percent": null,
+        "video": "",
+        "preUpdate": true
+      },
+      {
+        "player": "Maow",
+        "percent": null,
+        "video": "",
+        "preUpdate": true
+      },
+      {
+        "player": "Floppa",
+        "percent": null,
+        "video": "",
+        "preUpdate": true
+      }
     ]
   },
   {
@@ -1566,6 +2045,26 @@
         "date": "2026-11-25T06:56:17.790Z",
         "type": "moved"
       }
+    ],
+    "records": [
+      {
+        "player": "LimeTime",
+        "percent": null,
+        "video": "",
+        "preUpdate": true
+      },
+      {
+        "player": "AegisXD0",
+        "percent": null,
+        "video": "",
+        "preUpdate": true
+      },
+      {
+        "player": "Maow",
+        "percent": null,
+        "video": "",
+        "preUpdate": true
+      }
     ]
   },
   {
@@ -1619,6 +2118,32 @@
         "rank": 31,
         "date": "2026-11-25T06:56:17.790Z",
         "type": "moved"
+      }
+    ],
+    "records": [
+      {
+        "player": "AegisXD0",
+        "percent": null,
+        "video": "",
+        "preUpdate": true
+      },
+      {
+        "player": "Muffles",
+        "percent": null,
+        "video": "",
+        "preUpdate": true
+      },
+      {
+        "player": "LimeTime",
+        "percent": null,
+        "video": "",
+        "preUpdate": true
+      },
+      {
+        "player": "Maow",
+        "percent": null,
+        "video": "",
+        "preUpdate": true
       }
     ]
   },
@@ -1692,6 +2217,50 @@
         "date": "2026-11-25T06:56:17.790Z",
         "type": "moved"
       }
+    ],
+    "records": [
+      {
+        "player": "LimeTime",
+        "percent": null,
+        "video": "",
+        "preUpdate": true
+      },
+      {
+        "player": "LMB8",
+        "percent": null,
+        "video": "",
+        "preUpdate": true
+      },
+      {
+        "player": "Muffles",
+        "percent": null,
+        "video": "",
+        "preUpdate": true
+      },
+      {
+        "player": "AegisXD0",
+        "percent": null,
+        "video": "",
+        "preUpdate": true
+      },
+      {
+        "player": "Maow",
+        "percent": null,
+        "video": "",
+        "preUpdate": true
+      },
+      {
+        "player": "Quova",
+        "percent": null,
+        "video": "",
+        "preUpdate": true
+      },
+      {
+        "player": "Floppa",
+        "percent": null,
+        "video": "",
+        "preUpdate": true
+      }
     ]
   },
   {
@@ -1724,6 +2293,26 @@
         "rank": 33,
         "date": "2026-11-25T06:56:17.790Z",
         "type": "moved"
+      }
+    ],
+    "records": [
+      {
+        "player": "LimeTime",
+        "percent": null,
+        "video": "",
+        "preUpdate": true
+      },
+      {
+        "player": "Floppa",
+        "percent": null,
+        "video": "",
+        "preUpdate": true
+      },
+      {
+        "player": "Muffles",
+        "percent": null,
+        "video": "",
+        "preUpdate": true
       }
     ]
   },
@@ -1801,6 +2390,50 @@
         "rank": 34,
         "date": "2026-11-25T06:56:17.790Z",
         "type": "moved"
+      }
+    ],
+    "records": [
+      {
+        "player": "LimeTime",
+        "percent": null,
+        "video": "",
+        "preUpdate": true
+      },
+      {
+        "player": "AegisXD0",
+        "percent": null,
+        "video": "",
+        "preUpdate": true
+      },
+      {
+        "player": "LMB8",
+        "percent": null,
+        "video": "",
+        "preUpdate": true
+      },
+      {
+        "player": "Muffles",
+        "percent": null,
+        "video": "",
+        "preUpdate": true
+      },
+      {
+        "player": "Maow",
+        "percent": null,
+        "video": "",
+        "preUpdate": true
+      },
+      {
+        "player": "mrchuppins",
+        "percent": null,
+        "video": "",
+        "preUpdate": true
+      },
+      {
+        "player": "Floppa",
+        "percent": null,
+        "video": "",
+        "preUpdate": true
       }
     ]
   }

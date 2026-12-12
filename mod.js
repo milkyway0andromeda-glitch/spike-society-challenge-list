@@ -76,20 +76,9 @@ async function initMod() {
       moveLevel
     );
 
-    $("add-victor-form").addEventListener(
-      "submit",
-      addVictor
-    );
-
-    $("remove-victor-form").addEventListener(
-      "submit",
-      removeVictor
-    );
-
-    $("remove-victor-level-select").addEventListener(
-      "change",
-      refreshRemoveVictorOptions
-    );
+    $("add-record-form").addEventListener("submit", addRecord);
+    $("remove-record-form").addEventListener("submit", removeRecord);
+    $("remove-record-level-select").addEventListener("change", refreshRemoveRecordOptions);
 
     $("save-button").addEventListener(
       "click",
@@ -243,6 +232,11 @@ function addLevel(event) {
   const imagePath =
     `images/${id}.${extension}`;
 
+  const video = $("level-video").value.trim();
+  if (!video || !/^https?:\/\//i.test(video)) {
+    return setSaveStatus("A valid verification video URL is required.", "error");
+  }
+
   const level = {
     id,
 
@@ -273,6 +267,8 @@ function addLevel(event) {
         .value
         .trim(),
 
+    listPercent: desiredRank <= SSCLPoints.MAIN_LIST_END ? 56 : null,
+    records: [],
     image:
       imagePath,
 
@@ -348,6 +344,14 @@ function moveLevel(event) {
   const oldRank =
     oldIndex + 1;
 
+  const percentInput = $("move-level-list-percent").value.trim();
+  if (percentInput !== "") {
+    const percent = Number(percentInput);
+    if (!Number.isFinite(percent) || percent < 0 || percent > 100) return setSaveStatus("List percent must be between 0 and 100.", "error");
+    level.listPercent = percent;
+  } else {
+    delete level.listPercent;
+  }
   const newName = $("move-level-name").value.trim();
   if (!newName) { alert("Enter a level name."); return; }
   const oldName = level.name;
@@ -527,6 +531,41 @@ function removeVictor(event) {
   refreshUI();
 }
 
+function addRecord(event) {
+  event.preventDefault();
+  const level = levels.find(item => item.id === $("record-level-select").value);
+  const player = $("record-player").value.trim();
+  const percent = Number($("record-percent").value);
+  const video = $("record-video").value.trim();
+  if (!level || !player) return;
+  if (!Number.isFinite(percent) || percent < 0 || percent > 100) return setSaveStatus("Record percent must be between 0 and 100.", "error");
+  if (!video || !/^https?:\/\//i.test(video)) return setSaveStatus("A valid video URL is required for every new record.", "error");
+  level.records = Array.isArray(level.records) ? level.records : [];
+  if (level.records.some(record => !record.preUpdate && String(record.player).toLowerCase() === player.toLowerCase() && Number(record.percent) === percent)) return setSaveStatus("That player already has this record percentage on the selected level.", "error");
+  const canonicalName = ensurePlayer(player);
+  level.records.push({ player: canonicalName, percent, video, preUpdate: false });
+  level.records.sort((a,b) => (Number(b.percent) || -1) - (Number(a.percent) || -1));
+  changes.push(`Added ${canonicalName}'s ${percent}% record for ${level.name}`);
+  $("record-player").value = ""; $("record-percent").value = ""; $("record-video").value = "";
+  refreshUI();
+}
+
+function refreshRemoveRecordOptions() {
+  const level = levels.find(item => item.id === $("remove-record-level-select").value);
+  const records = level && Array.isArray(level.records) ? level.records : [];
+  $("remove-record-select").innerHTML = records.length ? records.map((record,index) => `<option value="${index}">${escapeHTML(record.player || "Unknown player")} — ${record.preUpdate ? "PRE-UPDATE RECORD" : `${escapeHTML(record.percent)}%`}</option>`).join("") : `<option value="">No records</option>`;
+}
+
+function removeRecord(event) {
+  event.preventDefault();
+  const level = levels.find(item => item.id === $("remove-record-level-select").value);
+  const index = Number($("remove-record-select").value);
+  if (!level || !Array.isArray(level.records) || !Number.isInteger(index) || !level.records[index]) return;
+  const [removed] = level.records.splice(index, 1);
+  changes.push(`Removed ${removed.player}'s record from ${level.name}`);
+  refreshUI();
+}
+
 function ensurePlayer(name) {
   const existing =
     players.find(
@@ -573,6 +612,7 @@ function syncEditLevelFields() {
     level.rank;
 
   $("move-level-name").value = level.name;
+  $("move-level-list-percent").value = level.listPercent ?? "";
 
 }
 
@@ -594,13 +634,8 @@ function refreshUI() {
     .innerHTML =
       options;
 
-  $("victor-level-select")
-    .innerHTML =
-      options;
-
-  $("remove-victor-level-select")
-    .innerHTML =
-      options;
+  $("record-level-select").innerHTML = options;
+  $("remove-record-level-select").innerHTML = options;
 
   $("player-options")
     .innerHTML =
@@ -631,7 +666,7 @@ function refreshUI() {
 
   syncEditLevelFields();
 
-  refreshRemoveVictorOptions();
+  refreshRemoveRecordOptions();
 
   refreshPackTools();
   refreshPendingSummary();

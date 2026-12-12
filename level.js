@@ -33,16 +33,24 @@ function renderLevel(level, packs = [], allLevels = []) {
   document.title = `${level.name} - Spike Society Challenge List`;
 
   const youtubeEmbed = getYouTubeEmbedURL(level.video);
-  const victors = Array.isArray(level.victors) ? level.victors : [];
+  const records = Array.isArray(level.records) ? level.records : [];
+  const listPercent = Number.isFinite(Number(level.listPercent)) ? Number(level.listPercent) : null;
 
-  const victorHTML = victors.length === 0
-    ? `<div class="no-victors">No victors yet.</div>`
-    : victors.map((victor, index) => `
-        <div class="victor-row">
-          <div class="victor-rank">#${index + 1}</div>
-          <div class="victor-name">${escapeHTML(victor)}</div>
-        </div>
-      `).join("");
+  const recordHTML = records.length === 0
+    ? `<div class="no-victors">No records have been submitted yet.</div>`
+    : records.map((record, index) => {
+        const oldRecord = record.preUpdate === true;
+        const percent = Number.isFinite(Number(record.percent)) && record.percent !== null && record.percent !== "" ? `${Number(record.percent)}%` : "—";
+        const videoLink = record.video && /^https?:\/\//i.test(record.video)
+          ? `<a class="record-video-link" href="${escapeAttribute(record.video)}" target="_blank" rel="noopener noreferrer">WATCH VIDEO ↗</a>`
+          : "";
+        return `<div class="record-row ${oldRecord ? "pre-update-record" : ""}">
+          <div class="record-rank">#${index + 1}</div>
+          <div class="record-player"><strong>${escapeHTML(record.player || "Unknown player")}</strong>${oldRecord ? `<span class="record-status">PRE-UPDATE RECORD</span>` : ""}</div>
+          <div class="record-percent">${oldRecord ? "—" : escapeHTML(percent)}</div>
+          <div class="record-video">${videoLink}</div>
+        </div>`;
+      }).join("");
 
   const videoHTML = youtubeEmbed
     ? `
@@ -189,10 +197,11 @@ function renderLevel(level, packs = [], allLevels = []) {
     </details>
     <section class="victors-panel">
       <div class="panel-title victors-title">
-        <span>VICTORS</span>
-        <span class="victor-count">${victors.length}</span>
+        <span>RECORDS</span>
+        <span class="victor-count">${records.length}</span>
       </div>
-      <div class="victor-list">${victorHTML}</div>
+      <div class="record-list">${recordHTML}</div>
+      ${listPercent !== null ? `<div class="list-percent-display">LIST PERCENT <strong>${escapeHTML(listPercent)}%</strong></div>` : ""}
     </section>
   `;
 }
