@@ -43,7 +43,7 @@ function renderLevel(level, packs = [], allLevels = []) {
         const percent = Number.isFinite(Number(record.percent)) && record.percent !== null && record.percent !== "" ? `${Number(record.percent)}%` : "100%";
         const videoLink = record.video && /^https?:\/\//i.test(record.video)
           ? `<a class="record-video-link" href="${escapeAttribute(record.video)}" target="_blank" rel="noopener noreferrer">WATCH VIDEO ↗</a>`
-          : "";
+          : `<span class="record-video-na">N/A</span>`;
         return `<div class="record-row ${oldRecord ? "pre-update-record" : ""}">
           <div class="record-rank">#${index + 1}</div>
           <div class="record-player"><strong>${escapeHTML(record.player || "Unknown player")}</strong>${oldRecord ? `<span class="record-status">PRE-UPDATE RECORD</span>` : ""}</div>
@@ -196,12 +196,12 @@ function renderLevel(level, packs = [], allLevels = []) {
       <div class="position-history-content">${positionHistoryHTML}</div>
     </details>
     <section class="victors-panel">
+      ${listPercent !== null ? `<div class="list-percent-display">LIST PERCENT <strong>${escapeHTML(listPercent)}%</strong></div>` : ""}
       <div class="panel-title victors-title">
         <span>RECORDS</span>
         <span class="victor-count">${records.length}</span>
       </div>
       <div class="record-list">${recordHTML}</div>
-      ${listPercent !== null ? `<div class="list-percent-display">LIST PERCENT <strong>${escapeHTML(listPercent)}%</strong></div>` : ""}
     </section>
   `;
 }
