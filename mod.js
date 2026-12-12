@@ -344,6 +344,7 @@ function moveLevel(event) {
   const oldRank =
     oldIndex + 1;
 
+  const previousListPercent = level.listPercent ?? null;
   const percentInput = $("move-level-list-percent").value.trim();
   if (percentInput !== "") {
     const percent = Number(percentInput);
@@ -351,6 +352,10 @@ function moveLevel(event) {
     level.listPercent = percent;
   } else {
     delete level.listPercent;
+  }
+  const nextListPercent = level.listPercent ?? null;
+  if (previousListPercent !== nextListPercent) {
+    changes.push(`Changed ${level.name} List Percent from ${previousListPercent === null ? "unset" : `${previousListPercent}%`} to ${nextListPercent === null ? "unset" : `${nextListPercent}%`}`);
   }
   const newName = $("move-level-name").value.trim();
   if (!newName) { alert("Enter a level name."); return; }
