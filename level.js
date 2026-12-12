@@ -40,14 +40,14 @@ function renderLevel(level, packs = [], allLevels = []) {
     ? `<div class="no-victors">No records have been submitted yet.</div>`
     : records.map((record, index) => {
         const oldRecord = record.preUpdate === true;
-        const percent = Number.isFinite(Number(record.percent)) && record.percent !== null && record.percent !== "" ? `${Number(record.percent)}%` : "—";
+        const percent = Number.isFinite(Number(record.percent)) && record.percent !== null && record.percent !== "" ? `${Number(record.percent)}%` : "100%";
         const videoLink = record.video && /^https?:\/\//i.test(record.video)
           ? `<a class="record-video-link" href="${escapeAttribute(record.video)}" target="_blank" rel="noopener noreferrer">WATCH VIDEO ↗</a>`
           : "";
         return `<div class="record-row ${oldRecord ? "pre-update-record" : ""}">
           <div class="record-rank">#${index + 1}</div>
           <div class="record-player"><strong>${escapeHTML(record.player || "Unknown player")}</strong>${oldRecord ? `<span class="record-status">PRE-UPDATE RECORD</span>` : ""}</div>
-          <div class="record-percent">${oldRecord ? "—" : escapeHTML(percent)}</div>
+          <div class="record-percent">${escapeHTML(percent)}</div>
           <div class="record-video">${videoLink}</div>
         </div>`;
       }).join("");

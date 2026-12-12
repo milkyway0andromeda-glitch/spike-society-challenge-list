@@ -539,7 +539,7 @@ function addRecord(event) {
   const video = $("record-video").value.trim();
   if (!level || !player) return;
   if (!Number.isFinite(percent) || percent < 0 || percent > 100) return setSaveStatus("Record percent must be between 0 and 100.", "error");
-  if (!video || !/^https?:\/\//i.test(video)) return setSaveStatus("A valid video URL is required for every new record.", "error");
+  if (video && !/^https?:\/\//i.test(video)) return setSaveStatus("Video link must start with http:// or https://.", "error");
   level.records = Array.isArray(level.records) ? level.records : [];
   if (level.records.some(record => !record.preUpdate && String(record.player).toLowerCase() === player.toLowerCase() && Number(record.percent) === percent)) return setSaveStatus("That player already has this record percentage on the selected level.", "error");
   const canonicalName = ensurePlayer(player);
