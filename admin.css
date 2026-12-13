@@ -56,3 +56,5 @@
 #mod-save{border:0;scroll-margin-top:15px}
 #mod-save .admin-panel-body{padding-top:4px}
 @media(max-width:700px){.mod-jump-nav{gap:12px}.admin-panel-body{padding:10px 0 14px}}
+
+.submission-review-card{margin:0 0 16px}.submission-review-meta{line-height:1.8;color:var(--text)}.submission-review-card a{color:var(--blue);overflow-wrap:anywhere}.submission-review-card p{line-height:1.55;color:var(--muted)}.submission-review-card .admin-actions{margin-top:18px}

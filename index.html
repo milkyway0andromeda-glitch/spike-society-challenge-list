@@ -45,6 +45,11 @@
           <p class="sidebar-description">See the players who have completed the most challenges and compare your points with everyone else.</p>
           <a class="sidebar-action" href="index.html#leaderboard">Open the leaderboard!</a>
         </section>
+        <section class="sidebar-panel submit-record-promo">
+          <h2>Submit a Record</h2>
+          <p class="sidebar-description">Submit your progress and video proof for moderator review.</p>
+          <a class="sidebar-action" href="index.html#submit">Submit a Record!</a>
+        </section>
       </aside>
     </div>
   </section>
@@ -54,6 +59,21 @@
   <section id="packs-page" class="page">
     <div class="page-header"><h1>Challenge Packs</h1><p>Collections of ranked challenges.</p></div>
     <div id="pack-list" class="pack-list"></div>
+  </section>
+  <section id="submit-page" class="page">
+    <div class="page-header"><h1>Submit a Record</h1><p>Send your progress and video proof to the Spike Society moderators.</p></div>
+    <section class="submission-panel">
+      <form id="record-submission-form" class="submission-form">
+        <label>Level<select id="submission-level" required><option value="">Loading levels…</option></select></label>
+        <div id="submission-minimum" class="submission-help">Select a level to see its minimum accepted progress.</div>
+        <label>Player / Holder<input id="submission-player" maxlength="40" required placeholder="Your Geometry Dash username"></label>
+        <label>Progress (%)<input id="submission-percent" type="number" min="1" max="100" step="0.01" required placeholder="e.g. 87.5"></label>
+        <label>Video proof link<input id="submission-video" type="url" required placeholder="https://youtu.be/... or Medal link"></label>
+        <label>Additional notes <span class="optional-label">(optional)</span><textarea id="submission-notes" rows="4" maxlength="1200" placeholder="Anything the moderators should know…"></textarea></label>
+        <div id="submission-status" class="submission-status" role="status" aria-live="polite"></div>
+        <button type="submit" class="submission-submit">SUBMIT RECORD</button>
+      </form>
+    </section>
   </section>
 </main>
 <div class="category-modal" id="category-modal" aria-hidden="true">

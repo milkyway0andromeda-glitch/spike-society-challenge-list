@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Record Submissions - Spike Society MOD</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="back-arrow" href="mod.html" aria-label="Back to MOD tools">←</a>
+  <div class="brand detail-brand">RECORD SUBMISSIONS</div>
+  <nav class="tabs"><span id="auth-nav-slot" class="auth-nav-slot"></span></nav>
+</header>
+<main class="admin-main">
+  <section id="submission-loading" class="admin-panel"><div class="admin-panel-body"><div class="admin-status muted">Checking MOD permission…</div></div></section>
+  <div id="submission-workspace" hidden>
+    <nav class="mod-jump-nav"><a href="mod.html">MOD tools</a><a href="mod-submissions.html" aria-current="page">Submissions queue</a></nav>
+    <div class="mod-group-heading"><h2>QUEUED RECORD SUBMISSIONS</h2><p>Review submitted progress and video proof. Approving a submission adds the record to the live list.</p></div>
+    <div id="submission-queue-status" class="admin-status muted"></div>
+    <div id="submission-queue"></div>
+  </div>
+</main>
+<script src="auth.js"></script>
+<script src="mod-submissions.js"></script>
+</body>
+</html>

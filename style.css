@@ -485,3 +485,20 @@ html[data-theme="light"] .category-modal-grid .level-rank { color:#202633; }
 .list-percent-display{padding:14px 18px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border);color:var(--muted);font-size:11px;font-weight:800;letter-spacing:.7px}
 .list-percent-display strong{color:var(--text);font-size:16px}
 @media(max-width:600px){.record-row{grid-template-columns:30px minmax(0,1fr) 55px;gap:9px;padding:10px 12px}.record-video{grid-column:2 / 4;text-align:left}.record-percent{font-size:15px}}
+
+
+/* Record submission */
+.submission-panel{max-width:760px;margin:0 auto;border:1px solid var(--border);border-radius:6px;background:var(--panel);padding:28px}
+.submission-form{display:grid;gap:18px}
+.submission-form label{display:grid;gap:8px;color:var(--text);font-size:14px;font-weight:700}
+.submission-form input,.submission-form select,.submission-form textarea{width:100%;min-height:44px;padding:11px 13px;border:1px solid var(--border-light);border-radius:4px;background:var(--background);color:var(--text);font:inherit;font-weight:400}
+.submission-form textarea{resize:vertical;min-height:100px}
+.submission-form input:focus,.submission-form select:focus,.submission-form textarea:focus{outline:2px solid var(--blue);outline-offset:1px}
+.submission-help{margin-top:-12px;color:var(--muted);font-size:13px}
+.optional-label{display:inline;color:var(--muted);font-weight:400}
+.submission-submit{min-height:48px;border:0;border-radius:3px;background:#c90000;color:#fff;font-weight:800;letter-spacing:.5px;cursor:pointer}
+.submission-submit:hover{background:#e00000}.submission-submit:disabled{opacity:.6;cursor:wait}
+.submission-status{min-height:20px;color:var(--muted);font-size:14px}.submission-status.success{color:#4fd18b}.submission-status.error{color:#ff7777}
+html[data-theme="light"] .submission-panel{background:#fff;border-color:#d5d9e0}
+html[data-theme="light"] .submission-form input,html[data-theme="light"] .submission-form select,html[data-theme="light"] .submission-form textarea{background:#f7f8fa;color:#202633;border-color:#c5cad4}
+@media(max-width:600px){.submission-panel{padding:18px}}

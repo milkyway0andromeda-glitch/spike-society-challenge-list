@@ -28,6 +28,7 @@ async function loadData() {
     renderLevels();
     renderLeaderboard();
     renderPacks();
+    populateSubmissionLevels();
   } catch (error) {
     console.error(error);
     const message = `<div class="error-message">Failed to load challenge data. Please refresh the page or check that the site data files are available.</div>`;
@@ -185,7 +186,7 @@ function closeCategory() {
 }
 
 function showPage(pageName) {
-  const validPage = ["list", "leaderboard", "packs"].includes(pageName) ? pageName : "list";
+  const validPage = ["list", "leaderboard", "packs", "submit"].includes(pageName) ? pageName : "list";
   document.querySelectorAll(".tabs .nav-button[data-page]").forEach(btn => btn.classList.toggle("active", btn.dataset.page === validPage));
   document.querySelectorAll(".page").forEach(page => page.classList.toggle("active-page", page.id === `${validPage}-page`));
   document.querySelector(".list-category-tabs")?.classList.toggle("is-hidden", validPage !== "list");
@@ -234,9 +235,58 @@ function escapeHTML(value) {
 }
 function escapeAttribute(value) { return escapeHTML(value); }
 
+function populateSubmissionLevels() {
+  const select = document.getElementById("submission-level");
+  if (!select) return;
+  const eligible = [...levels].filter(level => !SSCLPoints.isLegacy(level)).sort((a,b) => Number(a.rank)-Number(b.rank));
+  select.innerHTML = '<option value="">Choose a level…</option>' + eligible.map(level => {
+    const min = Number(level.rank) <= SSCLPoints.MAIN_LIST_END ? Number(level.listPercent ?? 56) : 100;
+    return `<option value="${escapeAttribute(level.id)}" data-min="${min}">#${Number(level.rank)} — ${escapeHTML(level.name)} (min. ${min}%)</option>`;
+  }).join("");
+  updateSubmissionMinimum();
+}
+
+function updateSubmissionMinimum() {
+  const select = document.getElementById("submission-level");
+  const info = document.getElementById("submission-minimum");
+  const percent = document.getElementById("submission-percent");
+  const option = select?.selectedOptions?.[0];
+  const min = option?.dataset?.min;
+  if (info) info.textContent = min ? `Minimum accepted progress for this level: ${min}%.` : "Select a level to see its minimum accepted progress.";
+  if (percent) percent.min = min || "1";
+}
+
+document.getElementById("submission-level")?.addEventListener("change", updateSubmissionMinimum);
+document.getElementById("record-submission-form")?.addEventListener("submit", async event => {
+  event.preventDefault();
+  const status = document.getElementById("submission-status");
+  const button = event.currentTarget.querySelector("button[type=submit]");
+  const payload = {
+    levelId: document.getElementById("submission-level").value,
+    player: document.getElementById("submission-player").value.trim(),
+    percent: Number(document.getElementById("submission-percent").value),
+    video: document.getElementById("submission-video").value.trim(),
+    notes: document.getElementById("submission-notes").value.trim()
+  };
+  const min = Number(document.getElementById("submission-level").selectedOptions[0]?.dataset.min || 1);
+  if (!payload.levelId || !payload.player || !payload.video || !Number.isFinite(payload.percent) || payload.percent < min || payload.percent > 100) {
+    status.textContent = `Please complete the form. Progress must be between ${min}% and 100%.`; status.className = "submission-status error"; return;
+  }
+  button.disabled = true; status.textContent = "Submitting…"; status.className = "submission-status";
+  try {
+    const response = await fetch(`${AUTH_WORKER}/submit-record`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
+    const result = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(result.message || `Submission failed (${response.status}).`);
+    status.textContent = result.message || "Your record was submitted for moderator review."; status.className = "submission-status success";
+    event.currentTarget.reset(); updateSubmissionMinimum();
+  } catch (error) { status.textContent = error.message || "Could not submit your record. Please try again."; status.className = "submission-status error"; }
+  finally { button.disabled = false; }
+});
+
 function syncPageFromHash() {
   const page = location.hash === "#leaderboard" ? "leaderboard"
-    : location.hash === "#packs" ? "packs" : "list";
+    : location.hash === "#packs" ? "packs"
+    : location.hash === "#submit" ? "submit" : "list";
   showPage(page);
 }
 
