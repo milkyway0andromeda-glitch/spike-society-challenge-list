@@ -502,3 +502,36 @@ html[data-theme="light"] .category-modal-grid .level-rank { color:#202633; }
 html[data-theme="light"] .submission-panel{background:#fff;border-color:#d5d9e0}
 html[data-theme="light"] .submission-form input,html[data-theme="light"] .submission-form select,html[data-theme="light"] .submission-form textarea{background:#f7f8fa;color:#202633;border-color:#c5cad4}
 @media(max-width:600px){.submission-panel{padding:18px}}
+
+/* Player profiles: compact Pointercrate-inspired overview and activity panels. */
+.profile-heading { margin-bottom:22px; }
+.profile-overview { display:grid; grid-template-columns:220px minmax(0,1fr); gap:14px; margin-bottom:18px; }
+.profile-rank-block { display:flex; flex-direction:column; justify-content:center; gap:9px; min-height:180px; padding:22px; border:1px solid var(--border); background:var(--panel); text-align:center; }
+.profile-rank-block small,.profile-stat-grid small { color:var(--muted); font-size:10px; font-weight:800; letter-spacing:.8px; }
+.profile-rank-block strong { color:var(--text); font-size:48px; line-height:1; }
+.profile-rank-block span { color:var(--muted); font-size:13px; font-weight:700; }
+.profile-stat-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; }
+.profile-stat-grid>div { display:flex; min-width:0; flex-direction:column; justify-content:center; gap:9px; padding:15px 14px; border:1px solid var(--border); background:var(--panel); }
+.profile-stat-grid strong { color:var(--text); font-size:25px; line-height:1.1; overflow-wrap:anywhere; }
+.profile-stat-grid .profile-hardest { font-size:14px; line-height:1.3; }
+.profile-completions { margin-top:14px; border:1px solid var(--border); border-radius:2px; overflow:hidden; background:var(--panel); }
+.profile-completions .panel-title { display:flex; justify-content:space-between; align-items:center; padding:15px 18px; margin:0; border-bottom:1px solid var(--border); color:var(--text); font-size:13px; font-weight:800; letter-spacing:.5px; }
+.profile-level { grid-template-columns:42px 88px minmax(0,1fr) minmax(90px,auto) auto; min-height:68px; gap:12px; }
+.profile-level img { width:88px; height:50px; }
+.profile-level-meta { color:var(--muted); font-size:11px; font-weight:700; text-align:right; }
+@media(max-width:850px) {
+  .profile-overview { grid-template-columns:1fr; }
+  .profile-rank-block { min-height:120px; }
+  .profile-stat-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media(max-width:560px) {
+  .profile-level { grid-template-columns:28px 62px minmax(0,1fr); gap:8px; padding:9px; }
+  .profile-level img { width:62px; height:43px; }
+  .profile-level-meta { grid-column:3; text-align:left; }
+  .profile-level>strong { grid-column:3; }
+  .profile-stat-grid strong { font-size:21px; }
+}
+html[data-theme="light"] .profile-rank-block,
+html[data-theme="light"] .profile-stat-grid>div,
+html[data-theme="light"] .profile-completions { background:#fff; border-color:#d5d9e1; }
+html[data-theme="light"] .profile-level:hover { background:#f4f5f8; }

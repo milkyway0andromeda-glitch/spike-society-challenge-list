@@ -192,7 +192,12 @@ function showPage(pageName) {
   document.querySelector(".list-category-tabs")?.classList.toggle("is-hidden", validPage !== "list");
   if (validPage !== "list") closeCategory();
 }
-document.querySelectorAll(".tabs .nav-button[data-page]").forEach(button => button.addEventListener("click", () => showPage(button.dataset.page)));
+document.querySelectorAll(".tabs .nav-button[data-page]").forEach(button => button.addEventListener("click", event => {
+  event.preventDefault();
+  const page = button.dataset.page;
+  if (page === "list") { history.pushState(null, "", location.pathname + location.search); showPage("list"); }
+  else { location.hash = page; showPage(page); }
+}));
 document.querySelectorAll(".category-tab").forEach(button => button.addEventListener("click", () => {
   if (activeCategory === button.dataset.category) closeCategory();
   else openCategory(button.dataset.category);
