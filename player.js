@@ -47,8 +47,14 @@ function renderPlayerProfile(player, levels, players) {
   const completedExtendedList = extendedLevels.length > 0
     && extendedLevels.every(level => completedIds.has(level.id));
 
-  const completionRows = completedLevels.length
-    ? completedLevels.map(level => `
+  // The profile's Completions section is reserved for actual 100% records.
+  // Partial-progress records still count toward points, but are not completions.
+  const fullCompletions = completedLevels.filter(level =>
+    SSCLPoints.bestRecordPercent(level, player.name) >= 100
+  );
+
+  const completionRows = fullCompletions.length
+    ? fullCompletions.map(level => `
         <a class="profile-level" href="level.html?id=${encodeURIComponent(level.id)}">
           <span class="profile-level-rank">#${level.rank}</span>
           <img src="${escapeHTML(level.image)}" alt="" loading="lazy">
@@ -78,7 +84,7 @@ function renderPlayerProfile(player, levels, players) {
       ${completedExtendedList ? '<div class="extended-list-complete">EXTENDED LIST COMPLETIONIST<span>Completed every challenge on the Extended List!</span></div>' : ""}
     </div>
     <section class="profile-completions">
-      <div class="panel-title">QUALIFYING RECORDS <span>${completedLevels.length}</span></div>
+      <div class="panel-title">COMPLETIONS <span>${fullCompletions.length}</span></div>
       ${completionRows}
     </section>
   `;
