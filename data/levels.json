@@ -17,7 +17,14 @@
         "type": "added"
       }
     ],
-    "records": [],
+    "records": [
+      {
+        "player": "AegisXD0",
+        "percent": 48,
+        "video": "https://youtu.be/MGyOYJROt7k",
+        "preUpdate": false
+      }
+    ],
     "listPercent": 48
   },
   {
