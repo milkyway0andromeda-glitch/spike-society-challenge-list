@@ -259,6 +259,7 @@ function updateSubmissionMinimum() {
 document.getElementById("submission-level")?.addEventListener("change", updateSubmissionMinimum);
 document.getElementById("record-submission-form")?.addEventListener("submit", async event => {
   event.preventDefault();
+  const form = event.currentTarget;
   const status = document.getElementById("submission-status");
   const button = event.currentTarget.querySelector("button[type=submit]");
   const payload = {
@@ -278,7 +279,7 @@ document.getElementById("record-submission-form")?.addEventListener("submit", as
     const result = await response.json().catch(() => ({}));
     if (!response.ok) throw new Error(result.message || `Submission failed (${response.status}).`);
     status.textContent = result.message || "Your record was submitted for moderator review."; status.className = "submission-status success";
-    event.currentTarget.reset(); updateSubmissionMinimum();
+    form.reset(); updateSubmissionMinimum();
   } catch (error) { status.textContent = error.message || "Could not submit your record. Please try again."; status.className = "submission-status error"; }
   finally { button.disabled = false; }
 });
