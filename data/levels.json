@@ -2657,6 +2657,12 @@
         "percent": 100,
         "video": "",
         "preUpdate": true
+      },
+      {
+        "player": "NTG",
+        "percent": 100,
+        "video": "https://youtu.be/IFiU7_Zcabg?si=E_9BttTZQtyMWE-C",
+        "preUpdate": false
       }
     ]
   }
