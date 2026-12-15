@@ -1,33 +1,5 @@
 [
   {
-    "id": "path-of-corruption",
-    "gdId": 146801652,
-    "rank": 1,
-    "name": "Path Of Corruption",
-    "points": 50,
-    "creator": "Floppa",
-    "verifier": "ChillZen",
-    "video": "https://youtu.be/9FOC9cv5y5g",
-    "image": "images/path-of-corruption.jpg",
-    "victors": [],
-    "positionHistory": [
-      {
-        "rank": 1,
-        "date": "2026-11-19T00:35:22.770Z",
-        "type": "added"
-      }
-    ],
-    "records": [
-      {
-        "player": "AegisXD0",
-        "percent": 48,
-        "video": "https://youtu.be/MGyOYJROt7k",
-        "preUpdate": false
-      }
-    ],
-    "listPercent": 48
-  },
-  {
     "id": "azarus",
     "gdId": 151320905,
     "rank": 2,
