@@ -1,10 +1,31 @@
 [
   {
+    "id": "rupture",
+    "gdId": 153534489,
+    "rank": 1,
+    "name": "Rupture",
+    "points": 50,
+    "creator": "AegisXD0",
+    "verifier": "AegisXD0",
+    "video": "https://youtu.be/aWuSI8-CiK0",
+    "listPercent": 56,
+    "records": [],
+    "image": "images/rupture.jpg",
+    "victors": [],
+    "positionHistory": [
+      {
+        "rank": 1,
+        "date": "2026-12-17T03:21:51.016Z",
+        "type": "added"
+      }
+    ]
+  },
+  {
     "id": "azarus",
     "gdId": 151320905,
-    "rank": 1,
+    "rank": 2,
     "name": "Azarus",
-    "points": 50,
+    "points": 47.77,
     "creator": "AegisXD0",
     "verifier": "AegisXD0",
     "video": "https://youtu.be/_3wxKubTYQI",
@@ -15,6 +36,19 @@
         "rank": 1,
         "date": "2026-11-07T03:54:53.933Z",
         "type": "added"
+      },
+      {
+        "rank": 2,
+        "date": "2026-12-17T03:21:51.016Z",
+        "type": "moved",
+        "cause": "Rupture was placed above",
+        "causeEvents": [
+          {
+            "name": "Rupture",
+            "type": "added",
+            "direction": "above"
+          }
+        ]
       }
     ],
     "records": [],
@@ -23,9 +57,9 @@
   {
     "id": "i-n-c-e-p-t-i-o-n",
     "gdId": 152088196,
-    "rank": 2,
+    "rank": 3,
     "name": "I N C E P T I O N",
-    "points": 47.77,
+    "points": 45.57,
     "creator": "AegisXD0",
     "verifier": "AegisXD0",
     "video": "https://www.youtube.com/watch?v=7unft9_fkIk",
@@ -36,6 +70,19 @@
         "rank": 2,
         "date": "2026-11-08T22:13:28.616Z",
         "type": "added"
+      },
+      {
+        "rank": 3,
+        "date": "2026-12-17T03:21:51.016Z",
+        "type": "moved",
+        "cause": "Rupture was placed above",
+        "causeEvents": [
+          {
+            "name": "Rupture",
+            "type": "added",
+            "direction": "above"
+          }
+        ]
       }
     ],
     "records": [],
@@ -44,9 +91,9 @@
   {
     "id": "absolute-garbage",
     "gdId": 147540400,
-    "rank": 3,
+    "rank": 4,
     "name": "Absolute Garbage",
-    "points": 45.57,
+    "points": 43.4,
     "creator": "Floppa",
     "verifier": "AegisXD0",
     "video": "https://www.youtube.com/watch?v=a-naUwBQYvQ",
@@ -72,17 +119,51 @@
         "rank": 3,
         "date": "2026-11-08T22:13:28.616Z",
         "type": "moved"
+      },
+      {
+        "rank": 4,
+        "date": "2026-12-17T03:21:51.016Z",
+        "type": "moved",
+        "cause": "Rupture was placed above",
+        "causeEvents": [
+          {
+            "name": "Rupture",
+            "type": "added",
+            "direction": "above"
+          }
+        ]
       }
     ],
     "records": [],
     "listPercent": 46
   },
   {
+    "id": "based",
+    "gdId": 154094118,
+    "rank": 5,
+    "name": "BASED",
+    "points": 41.27,
+    "creator": "AegisXD0",
+    "verifier": "AegisXD0",
+    "video": "https://youtu.be/MAtGOyDaeII?si=KXCN65E--_ipsQ2P",
+    "listPercent": 56,
+    "records": [],
+    "image": "images/based.jpg",
+    "victors": [],
+    "positionHistory": [
+      {
+        "rank": 5,
+        "date": "2026-12-17T03:21:51.016Z",
+        "type": "added"
+      }
+    ]
+  },
+  {
     "id": "pain-trials",
     "gdId": 148983932,
-    "rank": 4,
+    "rank": 6,
     "name": "Pain Trials",
-    "points": 43.4,
+    "points": 39.18,
     "creator": "Quova",
     "verifier": "Quova",
     "video": "https://www.youtube.com/watch?v=WBrgR9oxKcA",
@@ -110,6 +191,24 @@
         "rank": 4,
         "date": "2026-11-08T22:13:28.616Z",
         "type": "moved"
+      },
+      {
+        "rank": 6,
+        "date": "2026-12-17T03:21:51.016Z",
+        "type": "moved",
+        "cause": "Rupture was placed above, BASED was placed above",
+        "causeEvents": [
+          {
+            "name": "Rupture",
+            "type": "added",
+            "direction": "above"
+          },
+          {
+            "name": "BASED",
+            "type": "added",
+            "direction": "above"
+          }
+        ]
       }
     ],
     "records": [
@@ -125,9 +224,9 @@
   {
     "id": "nanstep",
     "gdId": 153662734,
-    "rank": 5,
+    "rank": 7,
     "name": "NaNstep",
-    "points": 41.27,
+    "points": 37.13,
     "creator": "Quova",
     "verifier": "AegisXD0",
     "video": "https://youtu.be/moFMzShZyEc",
@@ -140,15 +239,33 @@
         "rank": 5,
         "date": "2026-12-15T04:09:02.440Z",
         "type": "added"
+      },
+      {
+        "rank": 7,
+        "date": "2026-12-17T03:21:51.016Z",
+        "type": "moved",
+        "cause": "Rupture was placed above, BASED was placed above",
+        "causeEvents": [
+          {
+            "name": "Rupture",
+            "type": "added",
+            "direction": "above"
+          },
+          {
+            "name": "BASED",
+            "type": "added",
+            "direction": "above"
+          }
+        ]
       }
     ]
   },
   {
     "id": "happi-happi-happi",
     "gdId": 149767547,
-    "rank": 6,
+    "rank": 8,
     "name": "Happi Happi Happi",
-    "points": 39.18,
+    "points": 35.11,
     "creator": "Maow",
     "verifier": "Maow",
     "video": "https://www.youtube.com/watch?v=hGBsbGzKnG0",
@@ -179,6 +296,24 @@
             "direction": "above"
           }
         ]
+      },
+      {
+        "rank": 8,
+        "date": "2026-12-17T03:21:51.016Z",
+        "type": "moved",
+        "cause": "Rupture was placed above, BASED was placed above",
+        "causeEvents": [
+          {
+            "name": "Rupture",
+            "type": "added",
+            "direction": "above"
+          },
+          {
+            "name": "BASED",
+            "type": "added",
+            "direction": "above"
+          }
+        ]
       }
     ],
     "records": [
@@ -194,9 +329,9 @@
   {
     "id": "path-of-temptation",
     "gdId": 152950353,
-    "rank": 7,
+    "rank": 9,
     "name": "Path Of Temptation",
-    "points": 37.13,
+    "points": 33.14,
     "creator": "Floppa",
     "verifier": "AegisXD0",
     "video": "https://youtu.be/IJ5ATmH_6Mw",
@@ -220,6 +355,24 @@
             "direction": "above"
           }
         ]
+      },
+      {
+        "rank": 9,
+        "date": "2026-12-17T03:21:51.016Z",
+        "type": "moved",
+        "cause": "Rupture was placed above, BASED was placed above",
+        "causeEvents": [
+          {
+            "name": "Rupture",
+            "type": "added",
+            "direction": "above"
+          },
+          {
+            "name": "BASED",
+            "type": "added",
+            "direction": "above"
+          }
+        ]
       }
     ],
     "records": [],
@@ -228,9 +381,9 @@
   {
     "id": "mega-trials",
     "gdId": 151948350,
-    "rank": 8,
+    "rank": 10,
     "name": "Mega Trials",
-    "points": 35.11,
+    "points": 31.21,
     "creator": "Quova",
     "verifier": "Quova",
     "video": "https://www.youtube.com/watch?v=j9_zXbNkRC4",
@@ -297,6 +450,24 @@
             "direction": "above"
           }
         ]
+      },
+      {
+        "rank": 10,
+        "date": "2026-12-17T03:21:51.016Z",
+        "type": "moved",
+        "cause": "Rupture was placed above, BASED was placed above",
+        "causeEvents": [
+          {
+            "name": "Rupture",
+            "type": "added",
+            "direction": "above"
+          },
+          {
+            "name": "BASED",
+            "type": "added",
+            "direction": "above"
+          }
+        ]
       }
     ],
     "records": [
@@ -318,9 +489,9 @@
   {
     "id": "denial",
     "gdId": 149890326,
-    "rank": 9,
+    "rank": 11,
     "name": "Denial",
-    "points": 33.14,
+    "points": 29.32,
     "creator": "Maow",
     "verifier": "Maow",
     "video": "https://youtu.be/Zh0hjkGiWrE",
@@ -382,6 +553,24 @@
             "direction": "above"
           }
         ]
+      },
+      {
+        "rank": 11,
+        "date": "2026-12-17T03:21:51.016Z",
+        "type": "moved",
+        "cause": "Rupture was placed above, BASED was placed above",
+        "causeEvents": [
+          {
+            "name": "Rupture",
+            "type": "added",
+            "direction": "above"
+          },
+          {
+            "name": "BASED",
+            "type": "added",
+            "direction": "above"
+          }
+        ]
       }
     ],
     "records": [
@@ -403,9 +592,9 @@
   {
     "id": "disphoria",
     "gdId": 148811532,
-    "rank": 10,
+    "rank": 12,
     "name": "Disphoria",
-    "points": 31.21,
+    "points": 27.48,
     "creator": "Maow",
     "verifier": "Maow",
     "video": "https://www.youtube.com/watch?v=xqOPolzAGXs",
@@ -457,6 +646,24 @@
             "direction": "above"
           }
         ]
+      },
+      {
+        "rank": 12,
+        "date": "2026-12-17T03:21:51.016Z",
+        "type": "moved",
+        "cause": "Rupture was placed above, BASED was placed above",
+        "causeEvents": [
+          {
+            "name": "Rupture",
+            "type": "added",
+            "direction": "above"
+          },
+          {
+            "name": "BASED",
+            "type": "added",
+            "direction": "above"
+          }
+        ]
       }
     ],
     "records": [
@@ -478,9 +685,9 @@
   {
     "id": "super-clutter",
     "gdId": 148695265,
-    "rank": 11,
+    "rank": 13,
     "name": "Super Clutter",
-    "points": 29.32,
+    "points": 25.69,
     "creator": "Floppa",
     "verifier": "AegisXD0",
     "video": "https://www.youtube.com/watch?v=ID1DagOfYSw",
@@ -521,6 +728,24 @@
             "direction": "above"
           }
         ]
+      },
+      {
+        "rank": 13,
+        "date": "2026-12-17T03:21:51.016Z",
+        "type": "moved",
+        "cause": "Rupture was placed above, BASED was placed above",
+        "causeEvents": [
+          {
+            "name": "Rupture",
+            "type": "added",
+            "direction": "above"
+          },
+          {
+            "name": "BASED",
+            "type": "added",
+            "direction": "above"
+          }
+        ]
       }
     ],
     "records": [
@@ -536,9 +761,9 @@
   {
     "id": "unnamed-concrete",
     "gdId": 147091256,
-    "rank": 12,
+    "rank": 14,
     "name": "UNNAMED CONCRETE",
-    "points": 27.48,
+    "points": 23.95,
     "creator": "Muffles",
     "verifier": "AegisXD0",
     "video": "https://www.youtube.com/watch?v=gWJEgVGYfLM",
@@ -591,6 +816,24 @@
             "direction": "above"
           }
         ]
+      },
+      {
+        "rank": 14,
+        "date": "2026-12-17T03:21:51.016Z",
+        "type": "moved",
+        "cause": "Rupture was placed above, BASED was placed above",
+        "causeEvents": [
+          {
+            "name": "Rupture",
+            "type": "added",
+            "direction": "above"
+          },
+          {
+            "name": "BASED",
+            "type": "added",
+            "direction": "above"
+          }
+        ]
       }
     ],
     "records": [
@@ -618,9 +861,9 @@
   {
     "id": "buff-trials",
     "gdId": 114124401,
-    "rank": 13,
+    "rank": 15,
     "name": "Buff Trials",
-    "points": 25.69,
+    "points": 22.27,
     "creator": "Quova",
     "verifier": "Quova",
     "video": "https://www.youtube.com/watch?v=14jaDs7Yamk",
@@ -679,6 +922,24 @@
             "direction": "above"
           }
         ]
+      },
+      {
+        "rank": 15,
+        "date": "2026-12-17T03:21:51.016Z",
+        "type": "moved",
+        "cause": "Rupture was placed above, BASED was placed above",
+        "causeEvents": [
+          {
+            "name": "Rupture",
+            "type": "added",
+            "direction": "above"
+          },
+          {
+            "name": "BASED",
+            "type": "added",
+            "direction": "above"
+          }
+        ]
       }
     ],
     "records": [
@@ -712,9 +973,9 @@
   {
     "id": "just-dancin",
     "gdId": 114083386,
-    "rank": 14,
+    "rank": 16,
     "name": "Just Dancin",
-    "points": 23.95,
+    "points": 20.64,
     "creator": "Cheddar",
     "verifier": "Cheddar",
     "video": "https://youtube.com/shorts/YI28I6taE9o",
@@ -762,6 +1023,24 @@
             "direction": "above"
           }
         ]
+      },
+      {
+        "rank": 16,
+        "date": "2026-12-17T03:21:51.016Z",
+        "type": "moved",
+        "cause": "Rupture was placed above, BASED was placed above",
+        "causeEvents": [
+          {
+            "name": "Rupture",
+            "type": "added",
+            "direction": "above"
+          },
+          {
+            "name": "BASED",
+            "type": "added",
+            "direction": "above"
+          }
+        ]
       }
     ],
     "records": [
@@ -789,9 +1068,9 @@
   {
     "id": "fever-dream",
     "gdId": 149744574,
-    "rank": 15,
+    "rank": 17,
     "name": "Fever Dream",
-    "points": 22.27,
+    "points": 19.08,
     "creator": "mrchuppins",
     "verifier": "mrchuppins",
     "video": "https://www.youtube.com/watch?v=t0TUG6_-S8M",
@@ -815,6 +1094,24 @@
             "direction": "above"
           }
         ]
+      },
+      {
+        "rank": 17,
+        "date": "2026-12-17T03:21:51.016Z",
+        "type": "moved",
+        "cause": "Rupture was placed above, BASED was placed above",
+        "causeEvents": [
+          {
+            "name": "Rupture",
+            "type": "added",
+            "direction": "above"
+          },
+          {
+            "name": "BASED",
+            "type": "added",
+            "direction": "above"
+          }
+        ]
       }
     ],
     "records": [],
@@ -823,9 +1120,9 @@
   {
     "id": "soaring",
     "gdId": 149337183,
-    "rank": 16,
+    "rank": 18,
     "name": "Soaring",
-    "points": 20.64,
+    "points": 17.58,
     "creator": "Maow",
     "verifier": "Maow",
     "video": "https://youtu.be/5MqmOdBuvm4",
@@ -877,6 +1174,24 @@
             "direction": "above"
           }
         ]
+      },
+      {
+        "rank": 18,
+        "date": "2026-12-17T03:21:51.016Z",
+        "type": "moved",
+        "cause": "Rupture was placed above, BASED was placed above",
+        "causeEvents": [
+          {
+            "name": "Rupture",
+            "type": "added",
+            "direction": "above"
+          },
+          {
+            "name": "BASED",
+            "type": "added",
+            "direction": "above"
+          }
+        ]
       }
     ],
     "records": [
@@ -898,9 +1213,9 @@
   {
     "id": "life-corridor",
     "gdId": 150022459,
-    "rank": 17,
+    "rank": 19,
     "name": "Life Corridor",
-    "points": 19.08,
+    "points": 16.16,
     "creator": "mrchuppins",
     "verifier": "mrchuppins",
     "video": "https://www.youtube.com/watch?v=W52Xj2lNICs",
@@ -952,6 +1267,24 @@
             "direction": "above"
           }
         ]
+      },
+      {
+        "rank": 19,
+        "date": "2026-12-17T03:21:51.016Z",
+        "type": "moved",
+        "cause": "Rupture was placed above, BASED was placed above",
+        "causeEvents": [
+          {
+            "name": "Rupture",
+            "type": "added",
+            "direction": "above"
+          },
+          {
+            "name": "BASED",
+            "type": "added",
+            "direction": "above"
+          }
+        ]
       }
     ],
     "records": [
@@ -973,9 +1306,9 @@
   {
     "id": "spring",
     "gdId": 146606522,
-    "rank": 18,
+    "rank": 20,
     "name": "Spring",
-    "points": 17.58,
+    "points": 14.81,
     "creator": "AegisXD0",
     "verifier": "LimeTime",
     "video": "https://youtu.be/QC_AWYvo0t4",
@@ -1037,6 +1370,24 @@
             "direction": "above"
           }
         ]
+      },
+      {
+        "rank": 20,
+        "date": "2026-12-17T03:21:51.016Z",
+        "type": "moved",
+        "cause": "Rupture was placed above, BASED was placed above",
+        "causeEvents": [
+          {
+            "name": "Rupture",
+            "type": "added",
+            "direction": "above"
+          },
+          {
+            "name": "BASED",
+            "type": "added",
+            "direction": "above"
+          }
+        ]
       }
     ],
     "records": [
@@ -1058,9 +1409,9 @@
   {
     "id": "4u2beat",
     "gdId": 118045844,
-    "rank": 19,
+    "rank": 21,
     "name": "4u2Beat",
-    "points": 16.16,
+    "points": 13.56,
     "creator": "Muffles",
     "verifier": "Muffles",
     "video": "https://youtu.be/8luO6qyZQpQ",
@@ -1129,6 +1480,24 @@
             "direction": "above"
           }
         ]
+      },
+      {
+        "rank": 21,
+        "date": "2026-12-17T03:21:51.016Z",
+        "type": "moved",
+        "cause": "Rupture was placed above, BASED was placed above",
+        "causeEvents": [
+          {
+            "name": "Rupture",
+            "type": "added",
+            "direction": "above"
+          },
+          {
+            "name": "BASED",
+            "type": "added",
+            "direction": "above"
+          }
+        ]
       }
     ],
     "records": [
@@ -1162,9 +1531,9 @@
   {
     "id": "waveplex",
     "gdId": 149125551,
-    "rank": 20,
+    "rank": 22,
     "name": "WAVEPLEX",
-    "points": 14.81,
+    "points": 12.41,
     "creator": "Floppa",
     "verifier": "AegisXD0",
     "video": "https://youtu.be/X-pRc4vGns4",
@@ -1233,6 +1602,24 @@
             "direction": "above"
           }
         ]
+      },
+      {
+        "rank": 22,
+        "date": "2026-12-17T03:21:51.016Z",
+        "type": "moved",
+        "cause": "Rupture was placed above, BASED was placed above",
+        "causeEvents": [
+          {
+            "name": "Rupture",
+            "type": "added",
+            "direction": "above"
+          },
+          {
+            "name": "BASED",
+            "type": "added",
+            "direction": "above"
+          }
+        ]
       }
     ],
     "records": [
@@ -1266,9 +1653,9 @@
   {
     "id": "dead-love",
     "gdId": 149168359,
-    "rank": 21,
+    "rank": 23,
     "name": "DEAD LOVE",
-    "points": 13.56,
+    "points": 11.4,
     "creator": "Muffles",
     "verifier": "Muffles",
     "video": "https://www.youtube.com/watch?v=cg4mgn-7zOI",
@@ -1336,6 +1723,24 @@
             "direction": "above"
           }
         ]
+      },
+      {
+        "rank": 23,
+        "date": "2026-12-17T03:21:51.016Z",
+        "type": "moved",
+        "cause": "Rupture was placed above, BASED was placed above",
+        "causeEvents": [
+          {
+            "name": "Rupture",
+            "type": "added",
+            "direction": "above"
+          },
+          {
+            "name": "BASED",
+            "type": "added",
+            "direction": "above"
+          }
+        ]
       }
     ],
     "records": [
@@ -1363,9 +1768,9 @@
   {
     "id": "ach-funk",
     "gdId": 148859634,
-    "rank": 22,
+    "rank": 24,
     "name": "ACH Funk",
-    "points": 12.41,
+    "points": 10.55,
     "creator": "Maow",
     "verifier": "Maow",
     "video": "https://www.youtube.com/watch?v=92e2N33CYVE",
@@ -1433,6 +1838,24 @@
             "direction": "above"
           }
         ]
+      },
+      {
+        "rank": 24,
+        "date": "2026-12-17T03:21:51.016Z",
+        "type": "moved",
+        "cause": "Rupture was placed above, BASED was placed above",
+        "causeEvents": [
+          {
+            "name": "Rupture",
+            "type": "added",
+            "direction": "above"
+          },
+          {
+            "name": "BASED",
+            "type": "added",
+            "direction": "above"
+          }
+        ]
       }
     ],
     "records": [
@@ -1458,11 +1881,32 @@
     "listPercent": 46
   },
   {
+    "id": "one-more-time",
+    "gdId": 154088811,
+    "rank": 25,
+    "name": "One More Time",
+    "points": 10,
+    "creator": "LimeTime",
+    "verifier": "LimeTime",
+    "video": "https://youtu.be/HCJgx8aaC8w",
+    "listPercent": 56,
+    "records": [],
+    "image": "images/one-more-time.png",
+    "victors": [],
+    "positionHistory": [
+      {
+        "rank": 25,
+        "date": "2026-12-17T03:21:51.016Z",
+        "type": "added"
+      }
+    ]
+  },
+  {
     "id": "absolute-masterpeice",
     "gdId": 147539403,
-    "rank": 23,
+    "rank": 26,
     "name": "Absolute Masterpeice",
-    "points": 11.4,
+    "points": 9.75,
     "creator": "Floppa",
     "verifier": "AegisXD0",
     "video": "https://youtu.be/ebK_620FcWQ",
@@ -1530,6 +1974,29 @@
             "direction": "above"
           }
         ]
+      },
+      {
+        "rank": 26,
+        "date": "2026-12-17T03:21:51.016Z",
+        "type": "moved",
+        "cause": "Rupture was placed above, BASED was placed above, One More Time was placed above",
+        "causeEvents": [
+          {
+            "name": "Rupture",
+            "type": "added",
+            "direction": "above"
+          },
+          {
+            "name": "BASED",
+            "type": "added",
+            "direction": "above"
+          },
+          {
+            "name": "One More Time",
+            "type": "added",
+            "direction": "above"
+          }
+        ]
       }
     ],
     "records": [
@@ -1557,9 +2024,9 @@
   {
     "id": "true-toppat-material",
     "gdId": 108491792,
-    "rank": 24,
+    "rank": 27,
     "name": "True Toppat Material",
-    "points": 10.55,
+    "points": 9.48,
     "creator": "Playerano6",
     "verifier": "Playerano6",
     "video": "https://youtu.be/qxlAZ92AbLc?si=DA22GPD9HnyVR-Oe",
@@ -1627,6 +2094,29 @@
             "direction": "above"
           }
         ]
+      },
+      {
+        "rank": 27,
+        "date": "2026-12-17T03:21:51.016Z",
+        "type": "moved",
+        "cause": "Rupture was placed above, BASED was placed above, One More Time was placed above",
+        "causeEvents": [
+          {
+            "name": "Rupture",
+            "type": "added",
+            "direction": "above"
+          },
+          {
+            "name": "BASED",
+            "type": "added",
+            "direction": "above"
+          },
+          {
+            "name": "One More Time",
+            "type": "added",
+            "direction": "above"
+          }
+        ]
       }
     ],
     "records": [
@@ -1654,9 +2144,9 @@
   {
     "id": "the-red-haze",
     "gdId": 146884854,
-    "rank": 25,
+    "rank": 28,
     "name": "The Red Haze",
-    "points": 10,
+    "points": 9.22,
     "creator": "Muffles",
     "verifier": "Muffles",
     "video": "https://www.youtube.com/watch?v=6jfQ0vSiyEo",
@@ -1726,6 +2216,29 @@
             "direction": "above"
           }
         ]
+      },
+      {
+        "rank": 28,
+        "date": "2026-12-17T03:21:51.016Z",
+        "type": "moved",
+        "cause": "Rupture was placed above, BASED was placed above, One More Time was placed above",
+        "causeEvents": [
+          {
+            "name": "Rupture",
+            "type": "added",
+            "direction": "above"
+          },
+          {
+            "name": "BASED",
+            "type": "added",
+            "direction": "above"
+          },
+          {
+            "name": "One More Time",
+            "type": "added",
+            "direction": "above"
+          }
+        ]
       }
     ],
     "records": [
@@ -1765,9 +2278,9 @@
   {
     "id": "circuspircus",
     "gdId": 118051289,
-    "rank": 26,
+    "rank": 29,
     "name": "CircusPircus",
-    "points": 9.75,
+    "points": 8.97,
     "creator": "Muffles",
     "verifier": "LimeTime",
     "video": "https://www.youtube.com/watch?v=yBkfJzh8cvQ",
@@ -1832,6 +2345,29 @@
             "direction": "above"
           }
         ]
+      },
+      {
+        "rank": 29,
+        "date": "2026-12-17T03:21:51.016Z",
+        "type": "moved",
+        "cause": "Rupture was placed above, BASED was placed above, One More Time was placed above",
+        "causeEvents": [
+          {
+            "name": "Rupture",
+            "type": "added",
+            "direction": "above"
+          },
+          {
+            "name": "BASED",
+            "type": "added",
+            "direction": "above"
+          },
+          {
+            "name": "One More Time",
+            "type": "added",
+            "direction": "above"
+          }
+        ]
       }
     ],
     "records": [
@@ -1870,9 +2406,9 @@
   {
     "id": "light-breeze",
     "gdId": 114725754,
-    "rank": 27,
+    "rank": 30,
     "name": "LIGHT BREEZE",
-    "points": 9.48,
+    "points": 8.72,
     "creator": "Cheddar",
     "verifier": "Cheddar",
     "video": "https://youtube.com/shorts/03jbPsbt-gg",
@@ -1935,6 +2471,29 @@
             "direction": "above"
           }
         ]
+      },
+      {
+        "rank": 30,
+        "date": "2026-12-17T03:21:51.016Z",
+        "type": "moved",
+        "cause": "Rupture was placed above, BASED was placed above, One More Time was placed above",
+        "causeEvents": [
+          {
+            "name": "Rupture",
+            "type": "added",
+            "direction": "above"
+          },
+          {
+            "name": "BASED",
+            "type": "added",
+            "direction": "above"
+          },
+          {
+            "name": "One More Time",
+            "type": "added",
+            "direction": "above"
+          }
+        ]
       }
     ],
     "records": [
@@ -1961,9 +2520,9 @@
   {
     "id": "huh",
     "gdId": 118138753,
-    "rank": 28,
+    "rank": 31,
     "name": "Huh",
-    "points": 9.22,
+    "points": 8.48,
     "creator": "Quova",
     "verifier": "Quova",
     "video": "https://www.youtube.com/watch?v=bCyKX3Id6IA",
@@ -2027,6 +2586,29 @@
             "direction": "above"
           }
         ]
+      },
+      {
+        "rank": 31,
+        "date": "2026-12-17T03:21:51.016Z",
+        "type": "moved",
+        "cause": "Rupture was placed above, BASED was placed above, One More Time was placed above",
+        "causeEvents": [
+          {
+            "name": "Rupture",
+            "type": "added",
+            "direction": "above"
+          },
+          {
+            "name": "BASED",
+            "type": "added",
+            "direction": "above"
+          },
+          {
+            "name": "One More Time",
+            "type": "added",
+            "direction": "above"
+          }
+        ]
       }
     ],
     "records": [
@@ -2059,9 +2641,9 @@
   {
     "id": "ship-challenge",
     "gdId": 148605172,
-    "rank": 29,
+    "rank": 32,
     "name": "Ship Challenge",
-    "points": 8.97,
+    "points": 8.25,
     "creator": "mrchuppins",
     "verifier": "mrchuppins",
     "video": "https://www.youtube.com/watch?v=UAWA-F5jCFo",
@@ -2126,6 +2708,29 @@
             "direction": "above"
           }
         ]
+      },
+      {
+        "rank": 32,
+        "date": "2026-12-17T03:21:51.016Z",
+        "type": "moved",
+        "cause": "Rupture was placed above, BASED was placed above, One More Time was placed above",
+        "causeEvents": [
+          {
+            "name": "Rupture",
+            "type": "added",
+            "direction": "above"
+          },
+          {
+            "name": "BASED",
+            "type": "added",
+            "direction": "above"
+          },
+          {
+            "name": "One More Time",
+            "type": "added",
+            "direction": "above"
+          }
+        ]
       }
     ],
     "records": [
@@ -2164,9 +2769,9 @@
   {
     "id": "c",
     "gdId": 114860572,
-    "rank": 30,
+    "rank": 33,
     "name": "C",
-    "points": 8.72,
+    "points": 8.03,
     "creator": "Cheddar",
     "verifier": "Cheddar",
     "video": "https://youtube.com/shorts/t7xyGCf5_6M",
@@ -2229,6 +2834,29 @@
             "direction": "above"
           }
         ]
+      },
+      {
+        "rank": 33,
+        "date": "2026-12-17T03:21:51.016Z",
+        "type": "moved",
+        "cause": "Rupture was placed above, BASED was placed above, One More Time was placed above",
+        "causeEvents": [
+          {
+            "name": "Rupture",
+            "type": "added",
+            "direction": "above"
+          },
+          {
+            "name": "BASED",
+            "type": "added",
+            "direction": "above"
+          },
+          {
+            "name": "One More Time",
+            "type": "added",
+            "direction": "above"
+          }
+        ]
       }
     ],
     "records": [
@@ -2255,9 +2883,9 @@
   {
     "id": "bloodied-grounds",
     "gdId": 151172450,
-    "rank": 31,
+    "rank": 34,
     "name": "Bloodied Grounds",
-    "points": 8.48,
+    "points": 7.81,
     "creator": "Floppa",
     "verifier": "Floppa",
     "video": "https://youtu.be/VIUuYc8o6eU",
@@ -2311,6 +2939,29 @@
             "direction": "above"
           }
         ]
+      },
+      {
+        "rank": 34,
+        "date": "2026-12-17T03:21:51.016Z",
+        "type": "moved",
+        "cause": "Rupture was placed above, BASED was placed above, One More Time was placed above",
+        "causeEvents": [
+          {
+            "name": "Rupture",
+            "type": "added",
+            "direction": "above"
+          },
+          {
+            "name": "BASED",
+            "type": "added",
+            "direction": "above"
+          },
+          {
+            "name": "One More Time",
+            "type": "added",
+            "direction": "above"
+          }
+        ]
       }
     ],
     "records": [
@@ -2349,9 +3000,9 @@
   {
     "id": "muffles-challenge",
     "gdId": 115935975,
-    "rank": 32,
+    "rank": 35,
     "name": "Muffles Challenge",
-    "points": 8.25,
+    "points": 7.6,
     "creator": "Myst",
     "verifier": "Myst",
     "video": "https://www.youtube.com/watch?v=nL-BvQYFB2U",
@@ -2423,6 +3074,29 @@
             "direction": "above"
           }
         ]
+      },
+      {
+        "rank": 35,
+        "date": "2026-12-17T03:21:51.016Z",
+        "type": "moved",
+        "cause": "Rupture was placed above, BASED was placed above, One More Time was placed above",
+        "causeEvents": [
+          {
+            "name": "Rupture",
+            "type": "added",
+            "direction": "above"
+          },
+          {
+            "name": "BASED",
+            "type": "added",
+            "direction": "above"
+          },
+          {
+            "name": "One More Time",
+            "type": "added",
+            "direction": "above"
+          }
+        ]
       }
     ],
     "records": [
@@ -2473,9 +3147,9 @@
   {
     "id": "gavite-challenge",
     "gdId": 150534963,
-    "rank": 33,
+    "rank": 36,
     "name": "Gavite Challenge",
-    "points": 8.03,
+    "points": 7.4,
     "creator": "AegisXD0",
     "verifier": "AegisXD0",
     "video": "https://www.youtube.com/watch?v=VCge7TKtIFI",
@@ -2504,6 +3178,29 @@
         "causeEvents": [
           {
             "name": "NaNstep",
+            "type": "added",
+            "direction": "above"
+          }
+        ]
+      },
+      {
+        "rank": 36,
+        "date": "2026-12-17T03:21:51.016Z",
+        "type": "moved",
+        "cause": "Rupture was placed above, BASED was placed above, One More Time was placed above",
+        "causeEvents": [
+          {
+            "name": "Rupture",
+            "type": "added",
+            "direction": "above"
+          },
+          {
+            "name": "BASED",
+            "type": "added",
+            "direction": "above"
+          },
+          {
+            "name": "One More Time",
             "type": "added",
             "direction": "above"
           }
@@ -2540,9 +3237,9 @@
   {
     "id": "big-steppin",
     "gdId": 114860847,
-    "rank": 34,
+    "rank": 37,
     "name": "Big Steppin",
-    "points": 7.81,
+    "points": 7.2,
     "creator": "Cheddar",
     "verifier": "Cheddar",
     "video": "https://youtube.com/shorts/-4xxlof2RwI",
@@ -2615,6 +3312,29 @@
         "causeEvents": [
           {
             "name": "NaNstep",
+            "type": "added",
+            "direction": "above"
+          }
+        ]
+      },
+      {
+        "rank": 37,
+        "date": "2026-12-17T03:21:51.016Z",
+        "type": "moved",
+        "cause": "Rupture was placed above, BASED was placed above, One More Time was placed above",
+        "causeEvents": [
+          {
+            "name": "Rupture",
+            "type": "added",
+            "direction": "above"
+          },
+          {
+            "name": "BASED",
+            "type": "added",
+            "direction": "above"
+          },
+          {
+            "name": "One More Time",
             "type": "added",
             "direction": "above"
           }
