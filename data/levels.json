@@ -1890,7 +1890,14 @@
     "verifier": "LimeTime",
     "video": "https://youtu.be/HCJgx8aaC8w",
     "listPercent": 56,
-    "records": [],
+    "records": [
+      {
+        "player": "AegisXD0",
+        "percent": 100,
+        "video": "https://youtu.be/zjWB8eUsRsA",
+        "preUpdate": false
+      }
+    ],
     "image": "images/one-more-time.png",
     "victors": [],
     "positionHistory": [
